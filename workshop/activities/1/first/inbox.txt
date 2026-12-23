@@ -1,0 +1,50 @@
+NORTHBANK LEARNING TRUST  |  Alex Reed  |  Fictional inbox  |  UK local time
+Export 14 Sep 2026 09:00. Dates below are day/month in 2026.
+
+M01 31/08 08:10 Jo | Cover | I'll cover Bridge registrations. Mo has the venue. No need to log in while you're off.
+M02 31/08 10:22 Kim | Accounts | Final Oak print batch is 600 booklets. Quote O-72 includes layout and courier.
+M03 31/08 11:40 Mo | Rooms | Harbour Hall can hold us until 12:00 Friday 11 September. I'll try to secure it.
+M04 31/08 14:05 Rita | Volunteers | The mentoring group wants an earlier start. This concerns Beacon only.
+M05 01/09 08:12 Jo | Registration | Our Bridge booking page is showing a blank screen on phones. Logging B-17.
+M06 01/09 09:03 Omar | Oak | Please sign off the print job on your first day back. We'd like paper copies at induction.
+M07 01/09 11:05 Kim | Accounts | The second courier quote is cheaper but the collection window is wrong.
+M08 01/09 16:35 Dev | Ticket B-17 | Reproduced on two phones. Laptop bookings work.
+M09 02/09 08:15 Bea | Pack | Corrected the induction map. South door is now labelled as the entrance.
+M10 02/09 09:10 Mo | Library | Library room provisionally reserved as a fallback, no cost.
+M11 02/09 13:15 Jo | Bridge | Paused publicity pending mobile booking fix. Keep the incident on the tracker.
+M12 02/09 16:10 Rita | Beacon | June mentor survey was filed in the July folder. Moved it back.
+M13 03/09 08:00 Omar | Budget | Approved O-72 subject to proof. Please reserve the print slot, Kim.
+M14 03/09 12:20 Dev | B-17 | Fix deployed. Waiting for Jo to try a new booking on her phone.
+M15 03/09 15:01 Bea | Staff lunch | Table moved from 12:00 to 12:30. This has no effect on the volunteer event.
+M16 04/09 08:49 Jo | Bridge bookings | Booked successfully on two phones and cancelled the tests. We can restart publicity.
+M17 04/09 10:15 Dev | B-17 | Closed after Jo's retest. No action for Alex.
+M18 04/09 11:22 Kim | Oak proof | Proof due Monday 14th at 09:30. Reserved slot is still free to cancel.
+M19 04/09 13:05 Mo | Room update | Harbour Hall lift out of service on event day. Looking at Cedar Rooms.
+M20 04/09 14:20 Rita | Beacon rota | Ana can cover Tuesdays in September. Still need Thursday 17th.
+M21 04/09 16:10 Jo | Newsletter | I'll send next week's newsletter. No need to review.
+M22 07/09 08:15 Bea | Induction | The new QR code opens our digital Oak pack. I tested it on a company tablet.
+M23 07/09 09:03 Omar | Oak decision | Freeze printing while we cost the digital option. Do not accept a proof yet.
+M24 07/09 10:44 Kim | Digital | Licence is already included for staff. Still checking guest access.
+M25 07/09 13:31 Jo | Bridge count | 54 people have confirmed, including the volunteers.
+M26 07/09 16:08 Rita | Beacon update | Theo might cover Thursday. Please don't publish his name until he confirms.
+M27 08/09 08:50 Mo | Cedar quote | Step-free, 70 seats, £180 total. Provisional booking only.
+M28 08/09 09:35 Bea | Induction | Guest link now working on an unmanaged tablet as well.
+M29 08/09 10:22 Omar | Steering | Confirmed Oak goes digital only for this intake. Withdraw the print request.
+M30 08/09 14:00 Kim | O-72 | Slot released at no charge. Supplier confirmed cancellation in writing.
+M31 08/09 15:10 Jo | Numbers | Two further Bridge bookings. No other changes.
+M32 09/09 08:35 Mo | Venue | Harbour hold cancelled. Keep the Library backup until Cedar confirms.
+M33 09/09 10:21 Rita | Expenses | Petty cash tin back in the office.
+M34 09/09 11:42 Bea | Oak review | Alex, please check the public link by Tuesday 15th at noon. I'll circulate once you reply.
+M35 09/09 15:00 Kim | Budget | Cedar £180 approved. Quote C-08. Alex needs to confirm the room directly.
+M36 10/09 08:10 Jo | Mobile incident | Old automated reminder for B-17 may arrive on Monday. The fault remains closed.
+M37 10/09 11:18 Mo | Cedar deadline | Cedar can give us until Monday 14th at 11:00 to accept.
+M38 10/09 12:22 Rita | Mentors | Please hold Thursday 17th open. No reply from Theo yet.
+M39 10/09 14:36 Omar | Monday | Bring a brief update on Bridge and Oak to our Monday catch-up.
+M40 11/09 08:16 Bea | Induction | No printed handouts requested. No changes to the QR link.
+M41 11/09 09:03 Rita | Beacon | I've asked the reserve team too. I'll chase at 14:00 on Monday.
+M42 11/09 11:45 Jo | Bridge | Still at 56 booked. Do not send directions until the venue is confirmed.
+M43 11/09 14:05 Mo | Cedar correction | Another group is waiting. Cedar moved the hold to 09:45 Monday 14th, replacing the 11:00 deadline. Alex must email acceptance quoting C-08.
+M44 11/09 15:12 Omar | Monday catch-up | Moved our review to 09:30 Monday. Alex, bring a one-paragraph status by 09:15, including the outstanding venue decision.
+M45 11/09 16:40 Jo | Handover | Once Cedar accepts, let me know. I'll update directions before noon. Library booking is Mo's.
+M46 14/09 08:10 Service desk | B-17 overdue | Automatic reminder from last week's export. Please investigate mobile bookings.
+M47 14/09 08:43 Rita | Thursday | Still waiting for confirmation. Don't assume Theo is on the rota.

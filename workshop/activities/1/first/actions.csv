@@ -1,0 +1,5 @@
+snapshot,task,owner,due,state
+2026-09-03,B-17,Alex,2026-09-14 09:00,Overdue
+2026-09-03,Approve O-72 proof,Alex,2026-09-14 09:30,Open
+2026-09-03,Confirm Harbour,Mo,2026-09-11 12:00,Open
+2026-09-03,Find Thursday mentor,Rita,2026-09-14 14:00,Open
