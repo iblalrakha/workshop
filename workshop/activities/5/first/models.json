@@ -1,0 +1,10 @@
+{
+  "services": [
+    { "name": "Community event", "unit": "guests", "peak": [15, 35], "extra": 20 },
+    { "name": "Clinic reception", "unit": "visitors", "peak": [5, 20], "extra": 14 },
+    { "name": "Contact centre", "unit": "callers", "peak": [20, 37], "extra": 16 },
+    { "name": "Restaurant desk", "unit": "diners", "peak": [25, 40], "extra": 18 }
+  ],
+  "business": { "baseline": [25, 9, 800, 55], "changed": [25, 12, 900, 55] },
+  "project": { "baseline": [4, 5, 2, 8], "changed": [4, 7, 2, 8] }
+}

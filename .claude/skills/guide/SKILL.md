@@ -1,6 +1,6 @@
 ---
 name: guide
-description: Help a complete beginner understand this workshop environment and identify exactly what to do next. Use when the attendee asks what to do, feels lost, wants a simple explanation of a workshop concept, or needs orientation based on workshop/PLAN.md state. Do not use for diagnosing a broken tool or application; use troubleshoot instead.
+description: Introduce this workshop, tour all six scenarios, explain one option without starting it, or guide a participant to their next step. Read only.
 argument-hint: "[optional question]"
 ---
 
@@ -12,35 +12,40 @@ turn the response into a manual.
 
 The attendee's optional question is: $ARGUMENTS
 
-## Orient first
+## A tour is always available
 
-Inspect the repository before advising. Stay read-only.
+Use the current provider only. Codex mentions skills with `$` (e.g.
+`$workshop 1`), Claude uses `/` (e.g. `/workshop 1`). Never invent a
+Codex slash command. Stay read-only throughout. Show no paths or logs.
 
-1. Find the repository root and check whether `workshop/PLAN.md` exists.
-2. If it exists, read its statuses and `How to run it`. Check only enough Git
-   state and relevant files to distinguish active, interrupted, blocked, and
-   complete work.
-3. Use the optional question above to focus the response.
+- With no question, or for "what's this repo about?", "scenarios", "tour",
+  "examples" or a presenter introduction, read `workshop/TOUR.md` first.
+  This takes priority even with an active or finished project. Introduce
+  the purpose, fictional data and chat plus private browser experience.
+  Show **all six numbered choices** grouped by level with one concrete
+  outcome each. Mention the holiday to Second Brain link, then own ideas
+  and the two original builds as optional extras. Recommend 1 with the
+  exact command. Offer "tell me about 1" to explore without starting.
+  With a bare command and work in progress, add a short resume hint.
+  Do not launch anything, ask setup questions or give away solutions.
+- For a number, a name, or "next" during a tour, use the matching row of
+  `workshop/PRESENT.md`. Give the hook, what they'll do, one example
+  question and the matching workshop command. Advance one at a time,
+  ending after 6. Never start the exercise from Guide.
+- For "what next?", check `node workshop/practice.mjs status` and whether
+  `workshop/PLAN.md` exists. For a numbered exercise use its LESSON.md
+  and file presence only. Suggest the next incomplete action in plain
+  language and the matching workshop number to resume. If both routes
+  exist and intent is unclear, ask which they mean. For a broken page or
+  missing files give the provider's troubleshoot command with the symptom.
+- For a new personal idea direct them to workshop with the idea in words.
+  With no work or idea, give the tour.
 
-Do not make the attendee read or understand plan internals.
+## Longer projects
 
-## Choose the next action
+Inspect the plan's How to run it, statuses and only relevant Git or file
+state. Never use a numbered exercise's progress as the project status.
 
-- **No plan, and they have an idea:** Say they are ready to create one. Tell
-  them to run Claude `/workshop` or Codex `$workshop`, then describe it.
-- **No plan, and they have no idea or ask for examples:** Offer exactly these
-  three choices, with the matching command for their provider:
-
-  1. **Build your own idea** — Claude `/workshop` or Codex `$workshop`.
-  2. **Community Events Board** — Claude
-     `/workshop workshop/starters/community-events` or Codex
-     `$workshop workshop/starters/community-events`.
-  3. **Second Brain Lite** — Claude
-     `/workshop workshop/starters/second-brain` or Codex
-     `$workshop workshop/starters/second-brain`.
-
-  Recommend Community Events Board when they want the simplest concrete web
-  app example, but let them choose.
 - **A plan exists:** Find the first Build Plan step whose status is not `DONE`.
   Route only from that current step; ignore later `TODO` steps while deciding:
 
@@ -65,14 +70,11 @@ English and recommend the safest next action.
 
 ## Second Brain guidance
 
-If the attendee specifically asks to build a Second Brain, give exactly:
+For a short memory demo suggest exercise 1. With its memory file in place,
+suggest the active provider's briefing skill in a fresh chat. For the
+standalone build use the workshop command with "Second Brain Lite".
 
-```text
-Claude: /workshop workshop/starters/second-brain
-Codex:  $workshop workshop/starters/second-brain
-```
-
-If their active plan records that starter and they ask how to use it, explain
+If their active plan records the Second Brain Lite starter and they ask how to use it, explain
 that its saved Markdown memory lives under `second-brain/Memory/`. Give an
 example using Claude `/brain` only when `.claude/skills/brain/SKILL.md` exists,
 and one using Codex `$brain` only when `.agents/skills/brain/SKILL.md` exists.

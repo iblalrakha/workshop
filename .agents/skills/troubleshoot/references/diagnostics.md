@@ -6,6 +6,7 @@ few lines that explain the cause.
 
 ## Contents
 
+- Classroom exercises
 - Codespaces
 - Devcontainer
 - Docker
@@ -22,6 +23,44 @@ few lines that explain the cause.
 - Lavish
 - Network and provider services
 - Disk, memory, and processes
+
+## Classroom exercises
+
+- If "guide didn't work", first distinguish VS Code Codex chat (`$guide`,
+  select the skill after typing `$`) from Claude Code (`/guide`), Copilot and
+  the terminal. Check the workspace is the workshop root, setup finished,
+  extension signed in and project trusted by the attendee. If the assistant
+  itself is unavailable, use the README fallback. Do not ask for login codes.
+- `node workshop/practice.mjs status` reports the last selected number and
+  available folders. These exercises do not create a plan. If unclear ask
+  which number. For missing kit files run `node workshop/practice.mjs start N`
+  using only a known digit 1–6. It fills gaps without replacing edits.
+  Restore the second set with `next N` only if it was already requested.
+  Never reset the folder, read other exercises or invent missing memories.
+- A new briefing needs `my-work/1/memory.md` and an explicit remember request.
+  If empty, offer to record a fictional fact. Check briefing is discovered
+  in a fresh chat. After an approved exercise 6 installation check my-review
+  exists in both providers and reads the learner's rules. Never overwrite a
+  different skill to fix discovery. A fresh chat means the same Codespace.
+- If a report is missing, inspect its source first. For 1, 2 or 6 use
+  `node workshop/practice.mjs render N` on valid results.json. If findings
+  don't exist, return to the exercise. For 3 use `node my-work/3/friday.mjs first`
+  or the selected next folder. Check exceptions and headings before editing.
+  Preserve changed outputs before regenerating. For 4 and 5, start restores
+  a missing page. Save register rows before refresh. Import expects the
+  selected register's exact header and simple CSV fields.
+- For a blank or expired private preview use `node workshop/preview.mjs N`
+  to verify the file and restart only the workshop preview on 5173. In a
+  network-isolated command sandbox, request permission for this exact command
+  before retrying outside it. Check the same GitHub account, Ports → Workshop
+  preview, visibility Private, and that the link ends with the exercise
+  number and a slash. Never paste localhost to a Codespaces attendee, kill a
+  different app, publish a port or serve the repository. If busy, use the
+  static HTML in a Lavish review or help download the working file.
+- For review failures use the Lavish checks below. The numbered exercise
+  target is `my-work/N/index.html`. Return to its normal preview if review
+  remains unavailable. Never mark a required longer build review complete
+  this way. No connector, API key or second provider is required.
 
 ## Codespaces
 
@@ -84,8 +123,8 @@ few lines that explain the cause.
 
 - Verify exact paths, directory names, readable `SKILL.md` files, YAML
   frontmatter, symlink targets, and provider-specific agent formats.
-- Expected attendee skills are `workshop`, `build`, `guide`, and
-  `troubleshoot`; Lavish and `workshop-reviewer` are supporting capabilities.
+- Expected skills include `workshop`, `build`, `guide`, `briefing`, `lavish` and
+  `troubleshoot`. Exercise 6 adds `my-review` after consent.
 - Check the provider's discovery command before rewriting configuration. A
   stale session is often fixed by starting a fresh session.
 
