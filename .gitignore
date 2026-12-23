@@ -59,3 +59,8 @@ CLAUDE.local.md
 .claude/agent-memory-local/
 **/.claude/scheduled_tasks.lock
 **/.claude/scheduled_tasks.json
+
+# Local classroom work, fictional notes, and the skill made in exercise 6.
+/my-work/
+/.agents/skills/my-review/
+/.claude/skills/my-review/
