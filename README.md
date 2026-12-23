@@ -1,104 +1,69 @@
-# AI Workshop
+# Bring a problem to the AI workshop
 
-This repository contains the ready-made development environment for the
-beginner-friendly workshop. You do not need coding experience or the right
-technical words.
+What needs your attention after two weeks away? Can six spreadsheets become
+one reliable weekly report? Pick a problem, use the supplied fictional files
+and leave with something you can reuse. No coding experience needed.
 
-1. Open this repository in GitHub Codespaces.
-2. Wait for `Post-create setup complete.`
-3. Sign in to Claude Code or Codex, then open its VS Code panel or run `claude`
-   or `codex` in the terminal.
+## Start here
 
-The core workshop is already configured. Choose one of three ways to start.
-
-## 1. Build your own idea
+1. Open this repository in **GitHub Codespaces** and wait for
+   `Post-create setup complete.`
+2. In VS Code open **Codex** and sign in with ChatGPT. Work in this Codespace.
+3. In the **Codex chat** type `$guide` and choose the skill. Try this prompt.
 
 ```text
-Claude: /workshop
-Codex:  $workshop
+$guide What is this repo about? What are the different scenarios?
 ```
 
-Tell the AI what you want to build. You do not need coding experience or the
-right technical words.
+Ask "Tell me about number 1" and then "Next" to hear the tour without
+starting anything. Type `$workshop 1` to try the first exercise. Speak normally
+from there. "You choose" and "Catch me up" are both fine.
 
-## 2. Community Events Board
+| Level | What you'll make | Start in Codex |
+| --- | --- | --- |
+| Beginner | A return-from-holiday briefing and a Second Brain that remembers your instructions | `$workshop 1` |
+| Beginner | A policy comparison and a corrected draft | `$workshop 2` |
+| Intermediate | A repeatable Friday report from six messy spreadsheets | `$workshop 3` |
+| Intermediate | A working app from a register you choose | `$workshop 4` |
+| Advanced | A queue simulator for testing a staffing decision | `$workshop 5` |
+| Advanced | Your own review skill, tested on new examples | `$workshop 6` |
 
-Build a friendly web app for browsing, finding, and managing local events.
+In Codex, use the dollar sign for skills. If the picker is missing, ask
+“Use the workshop guide and show me the six scenarios.”
 
-```text
-Claude: /workshop workshop/starters/community-events
-Codex:  $workshop workshop/starters/community-events
-```
+**Lost?** Try `$guide What should I do next?` **Something broken?** Try
+`$troubleshoot My preview won't open`. Describe what you see.
 
-## 3. Second Brain Lite
+Using **Claude Code** instead? Type `/guide`, `/workshop 1` or
+`/troubleshoot`. Use one assistant. The six activities need no personal
+documents, API keys, external accounts beyond GitHub and your chosen assistant,
+or optional connections. [Presenter prompts](workshop/PRESENT.md) are available
+for a walkthrough.
 
-Build a simple personal memory system that works across fresh AI sessions.
+## See it and keep it
 
-```text
-Claude: /workshop workshop/starters/second-brain
-Codex:  $workshop workshop/starters/second-brain
-```
+Use the private link the assistant gives you. For a visual change, say
+"Can I point at it?" In Lavish select an element, describe the change, send it
+and finish with **Send & End**. Return to the regular preview to use your tool.
 
-## What happens next?
+Ask "Give me a copy to take home." Download your report or app. Save edited
+register rows separately with **Export all rows**. For scripts and notes,
+download the relevant folder inside **my-work** from the VS Code file list.
+These files live in your Codespace and are excluded from Git. Stopping a
+Codespace stops its preview. Reopen the same Codespace and ask the assistant
+to reopen the exercise. **Download before deleting the Codespace.**
 
-The AI asks a few simple questions and creates `workshop/PLAN.md`.
+Never use real client or patient records, passwords, tokens or private
+correspondence in these exercises. Keep both preview ports private.
 
-Then start a **new AI session** and run:
+## Want to build your own project?
 
-```text
-Claude: /build
-Codex:  $build
-```
+Try `$workshop I want to build a reading list`. The original longer builds
+are still available with `$workshop Community Events Board` or
+`$workshop Second Brain Lite`. Approve the plan, open a fresh chat and run
+`$build` (Claude Code `/build`). Repeat in a new chat for each step.
+Only this longer route uses `workshop/PLAN.md` and automatic local commits.
+Nothing is pushed automatically. Back up work to a repository you control
+before deleting your Codespace.
 
-The agent completes one part of the plan, verifies it, and saves the work in a
-local Git commit. Start another fresh session and run build again. Repeat until
-the MVP is complete.
-
-## Need help?
-
-```text
-Claude: /guide
-Codex:  $guide
-```
-
-The guide checks the current project state and gives you one clear next action.
-
-## Something broken?
-
-Describe the problem in ordinary language:
-
-```text
-Claude: /troubleshoot describe the problem
-Codex:  $troubleshoot describe the problem
-```
-
-## Visual feedback
-
-When visual feedback is useful, the agent opens a private Lavish review so you
-can point at what you want changed. Nothing is shared publicly unless you
-explicitly ask. In Codespaces, the workshop reviews a sandbox-safe application
-build with its critical CSS, JavaScript, and local assets inlined instead of
-nesting another forwarded development port, avoiding the trust-page,
-blank-screen, and unstyled-page loops that browser iframes can cause. If the
-review sandbox denies browser storage, the artifact automatically uses
-in-memory storage for that review; real refresh persistence is checked on the
-application's normal URL.
-
-## Git
-
-The build workflow creates local commits automatically. Nothing is pushed
-automatically; you remain in control of pushing your work to GitHub. Before
-deleting a Codespace, make sure important work is committed and pushed to a
-branch or repository you control.
-
-Where supported, AI conversations survive a rebuild of the same Codespace, but
-recovery never depends on chat history: `workshop/PLAN.md`, repository files,
-and Git commits carry the work. Deleting a Codespace also deletes its private
-workspace storage and local transcripts.
-
-Never put passwords, API keys, access tokens, or other secrets in project files
-or chat prompts.
-
-## Licence
-
-This workshop repository is available under the [MIT License](LICENSE).
+[Technical checks and maintenance](workshop/CHECKS.md) · [MIT licence](LICENSE)
