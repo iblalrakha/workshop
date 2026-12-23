@@ -42,8 +42,8 @@ to three short sentences and adapt it to their situation.
   job. Workshop skills cover planning, building, guidance, and troubleshooting.
 - **Subagent:** A specialist AI helper given one bounded task, such as reviewing
   a completed build step.
-- **Workshop skill:** The planning workflow. It turns an idea into the small,
-  persistent MVP plan that later sessions follow.
+- **Workshop skill:** Starts one of six short professional exercises, or
+  creates a small plan for a personal project.
 - **Build skill:** The implementation workflow. Each fresh run completes,
   verifies, and locally commits exactly one unfinished plan step.
 - **CodeGraph:** An optional map of code structure and relationships that can
