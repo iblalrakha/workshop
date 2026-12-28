@@ -102,6 +102,13 @@ Use current provider frontmatter conventions and an argument hint for a natural
 question or memory request. Both skills must have the same behavior:
 
 - Treat the text following `/brain` or `$brain` as the request.
+- Include this rule in both generated brain skills. Explain that new notes
+  save to the learner's private GitHub copy. After an explicit remember request,
+  check the new non-sensitive note, stage only the changed memory file and
+  commit only that file using the exact message `workshop: remember note`.
+  Never include unrelated edits. Use `node workshop/save.mjs wait` before
+  confirming GitHub backup. No write or save on recall. During a build include
+  demo memory in the normal reviewed plan-step commit instead.
 - Infer retrieval versus an explicit request to remember. Never treat ordinary
   conversation as permission to persist it.
 - For retrieval, choose likely memory categories from the request, search with
