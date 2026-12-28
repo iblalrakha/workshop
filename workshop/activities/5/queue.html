@@ -93,6 +93,7 @@
           </select></label
         >
       </div>
+      <p class="note" id="backup" role="status"></p>
       <div id="calculator" hidden>
         <p class="lead" id="challenge"></p>
         <div class="panel grid" id="parameters"></div>
@@ -337,7 +338,31 @@
       model.onchange = () => experiment()
       el('change').onclick = () => experiment(true)
       el('original').onclick = () => experiment()
+      const prior=window.workshopData
+      if(prior)model.selectedIndex=prior.model
       experiment()
+      const settings=()=>Array.from(el('parameters').querySelectorAll('input'))
+      if(prior && prior.model<4){
+        for(const name of ['pattern','start','extra']) el(name).value=prior[name]
+        desks=prior.desks
+        draw()
+      } else if(prior){
+        settings().forEach((field,i)=>field.value=prior.values[i])
+        settings()[0].oninput()
+      }
+      if(window.keepWork){
+        el('backup').textContent = 'Your last experiment saves in this Codespace for backup to your private GitHub copy.'
+        function remember() {
+          const fields=model.selectedIndex<4?[]:settings()
+          if(fields.some(field=>!field.validity.valid))return
+          window.keepWork({model:model.selectedIndex,pattern:Number(el('pattern').value),
+            start:Number(el('start').value),extra:Number(el('extra').value),desks,
+            values:fields.map(field=>Number(field.value))})
+        }
+        document.addEventListener('change',remember)
+        document.addEventListener('input',e=>{if(e.target.type==='number')remember()})
+        document.addEventListener('click',e=>{if(e.target.closest('button') && e.isTrusted)remember()})
+      }
     </script>
   </body>
 </html>
