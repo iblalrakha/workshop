@@ -4,14 +4,15 @@ Use only the entry the attendee asked about. Keep the final explanation to one
 to three short sentences and adapt it to their situation.
 
 - **GitHub:** A website that stores and shares coding projects. It is also where
-  this workshop repository and optional online backup can live.
+  this workshop repository and automatic backup can live.
 - **Repository:** The project folder plus its saved history. Think of it as the
   complete binder for one project.
 - **Git:** The tool that records checkpoints of file changes on your computer.
 - **Commit:** A named local checkpoint in Git. It saves a coherent set of
   changes in the project's history.
-- **Push:** Sending local Git commits to a remote service such as GitHub. In
-  this workshop, pushing is always a human choice.
+- **Push:** Sending local Git commits to a remote service such as GitHub. The
+  workshop handles this in your own private copy. Ask “Is my work on GitHub?”
+  for a link to your last confirmed save.
 - **Branch:** A separate line of Git work, like making a copy of a draft so you
   can change it without disturbing another version.
 - **Codespace:** A development computer hosted by GitHub and opened through the
