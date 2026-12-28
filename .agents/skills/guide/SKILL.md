@@ -23,13 +23,18 @@ Codex slash command. Stay read-only throughout. Show no paths or logs.
   outcome each. Mention the holiday to Second Brain link, then own ideas
   and the two original builds as optional extras. Recommend 1 with the
   exact command. Offer "tell me about 1" to explore without starting.
-  With a bare command and work in progress, add a short resume hint.
+  Run `node workshop/save.mjs status` read-only and add one short line about
+  saving. Only promise automatic backup when ready or confirmed. If on the
+  original template or a public copy, still show the full tour. For hands-on
+  work explain how to create a private copy from the README first. Never
+  redirect existing work to another repository. With work in progress add a
+  short resume hint. For an explicit request to start, hand off to workshop.
   Do not launch anything, ask setup questions or give away solutions.
 - For a number, a name, or "next" during a tour, use the matching row of
   `workshop/PRESENT.md`. Give the hook, what they'll do, one example
   question and the matching workshop command. Advance one at a time,
   ending after 6. Never start the exercise from Guide.
-- For "what next?", check `node workshop/practice.mjs status` and whether
+- For "where did I get to?" or "what next?", check `node workshop/practice.mjs status` and whether
   `workshop/PLAN.md` exists. For a numbered exercise use its LESSON.md
   and file presence only. Suggest the next incomplete action in plain
   language and the matching workshop number to resume. If both routes
@@ -57,8 +62,8 @@ state. Never use a numbered exercise's progress as the project status.
     `$troubleshoot <what happened>` with the visible symptom.
 - **Every step is `DONE`:** Say the MVP is complete. Use the plan and project
   files to give the shortest correct run/view instruction. Mention a visual
-  review only if useful. Explain that pushing to GitHub is optional and always
-  manual; offer to guide that separately. If this plan records the Community
+  review only if useful. Use `node workshop/save.mjs status` to report the
+  confirmed backup or offer troubleshooting. If this plan records the Community
   Events starter and the attendee asks what to add next, read its stretch ideas
   and suggest only one at a time. Do not expand the MVP automatically.
 
