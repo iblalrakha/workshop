@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My register</title>
+    <style>
+      /* STYLE */
+      #rows article {
+        display: grid;
+        grid-template-columns: 1.35fr 1.2fr 1fr 1fr;
+        gap: 14px;
+        align-items: center;
+        padding: 16px 0;
+        border-top: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      #rows small {
+        display: block;
+        margin-bottom: 3px;
+      }
+      #rows article:last-child {
+        padding-bottom: 0;
+      }
+      #rows button {
+        gap: 6px;
+        justify-self: end;
+      }
+      #rows button[aria-pressed='true'] {
+        background: var(--light);
+        border-color: var(--light);
+      }
+      #new {
+        margin-bottom: 20px;
+      }
+      #new button {
+        align-self: end;
+      }
+      #controls {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      #controls label:first-child {
+        flex: 1;
+      }
+      #controls label {
+        min-width: min(140px, 100%);
+        max-width: 100%;
+      }
+      @media (max-width: 580px) {
+        #rows article {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        #rows button {
+          justify-self: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><span class="brand">Northbank / My register</span><small>Works offline</small></header>
+      <h1 id="title">My register</h1>
+      <p class="lead">
+        Track open work. Select a status to change it. Export your rows before you switch, reload or
+        close.
+      </p>
+      <nav>
+        <label>Register<select id="kind"></select></label>
+        <label
+          >Example<select id="sample">
+            <option value="0">First list</option>
+            <option value="1">Second list</option>
+          </select></label
+        >
+      </nav>
+      <section class="panel">
+        <div id="controls">
+          <label>Find a record<input type="search" id="query" placeholder="Search all fields" /></label>
+          <label
+            >Status<select id="filter">
+              <option>All</option>
+              <option>Open</option>
+              <option>Done</option>
+            </select></label
+          >
+        </div>
+        <p aria-live="polite" id="count"></p>
+        <div id="rows"></div>
+      </section>
+      <details>
+        <summary>Add a record</summary>
+        <p class="note">Use simple text without commas, quotes or spreadsheet formulas.</p>
+        <form class="grid" id="new">
+          <label><span id="name-label"></span><input id="name" required maxlength="80" /></label>
+          <label><span id="group-label"></span><input id="group" required maxlength="80" /></label>
+          <label><span id="date-label"></span><input id="date" type="date" required /></label>
+          <button class="primary">Add to register</button>
+        </form>
+      </details>
+      <nav aria-label="Take home">
+        <button class="primary" id="save">Export all rows</button>
+        <button id="load">Import CSV</button>
+        <input hidden id="file" type="file" accept=".csv,text/csv" />
+        <span id="state" role="status"></span>
+      </nav>
+      <p id="format" class="note"></p>
+      <p role="alert" id="error"></p>
+      <footer>
+        Fictional starter data · Work stays in this tab until you export. Imports replace the rows on
+        screen.
+      </footer>
+    </main>
+    <script>
+      const kits = /* DATA */
+      const initial = 'training'
+      const el = (id) => document.getElementById(id)
+      let labels,
+        rows,
+        kind,
+        sample,
+        changed = false
+      function validDate(date) {
+        return (
+          /^\d{4}-\d\d-\d\d$/.test(date) &&
+          Number.isFinite(Date.parse(date)) &&
+          new Date(date).toISOString().startsWith(date)
+        )
+      }
+      const plain = (s) => s.trim() && !/[,"\r\n]/.test(s) && !/^[-+=@]/.test(s.trim())
+      function parse(csv, expected) {
+        const [header, ...lines] = csv.trim().split(/\r?\n/)
+        if (header !== expected)
+          throw Error('Check the register and column names. Your current list is unchanged.')
+        return lines
+          .filter((line) => line.trim())
+          .map((line, i) => {
+            const fields = line.split(',').map((s) => s.trim())
+            if (
+              fields.length !== 4 ||
+              !plain(fields[0]) ||
+              !plain(fields[1]) ||
+              !validDate(fields[2]) ||
+              !['Open', 'Done'].includes(fields[3])
+            )
+              throw Error(
+                'Check row ' + (i + 2) + '. Use the format below. Your current list is unchanged.',
+              )
+            return fields
+          })
+      }
+      function draw() {
+        const query = el('query').value.trim().toLowerCase(),
+          filter = el('filter').value
+        const matches = rows.filter(
+          (row) =>
+            (filter === 'All' || row[3] === filter) && row.join(' ').toLowerCase().includes(query),
+        )
+        el('count').textContent =
+          matches.length +
+          ' of ' +
+          rows.length +
+          ' shown · ' +
+          rows.filter((r) => r[3] === 'Open').length +
+          ' open overall'
+        el('rows').replaceChildren()
+        if (!matches.length) el('rows').textContent = 'No matches. Clear your search or add a record.'
+        for (const row of matches) {
+          const item = document.createElement('article')
+          for (let i = 0; i < 3; i++) {
+            const cell = document.createElement('div'),
+              label = document.createElement('small')
+            label.textContent = labels[i]
+            cell.append(
+              label,
+              document.createTextNode(i === 2 ? row[i].split('-').reverse().join('/') : row[i]),
+            )
+            item.append(cell)
+          }
+          const button = document.createElement('button')
+          button.textContent = row[3] === 'Done' ? '✓ Done' : 'Open'
+          button.setAttribute('aria-pressed', row[3] === 'Done')
+          button.setAttribute('aria-label', row[0] + ', ' + row[3] + ', change status')
+          button.onclick = () => {
+            row[3] = row[3] === 'Done' ? 'Open' : 'Done'
+            changed = true
+            draw()
+          }
+          item.append(button)
+          el('rows').append(item)
+        }
+        el('state').textContent = changed ? 'Unsaved changes' : ''
+      }
+      function refresh() {
+        el('error').textContent = ''
+        el('query').value = ''
+        el('filter').value = 'All'
+        el('new').reset()
+        draw()
+      }
+      function switchList() {
+        if (changed && !confirm('Replace your unsaved rows? Cancel to export first.')) {
+          el('kind').value = kind
+          el('sample').value = sample
+          return
+        }
+        kind = el('kind').value
+        sample = el('sample').value
+        const csv = kits[kind][sample]
+        labels = csv.split('\n')[0].split(',')
+        rows = parse(csv, labels.join(','))
+        el('title').textContent = kind[0].toUpperCase() + kind.slice(1) + ' register'
+        el('format').textContent =
+          'CSV header: ' + labels.join(',') + '. Use YYYY-MM-DD and Open or Done. No quoted fields.'
+        ;['name', 'group', 'date'].forEach((id, i) => (el(id + '-label').textContent = labels[i]))
+        changed = false
+        refresh()
+      }
+      el('new').onsubmit = (e) => {
+        e.preventDefault()
+        const values = ['name', 'group', 'date'].map((k) => el(k).value.trim())
+        if (!plain(values[0]) || !plain(values[1]) || !validDate(values[2])) {
+          el('error').textContent = 'Use plain text and a valid date.'
+          return
+        }
+        rows.push([...values, 'Open'])
+        changed = true
+        refresh()
+      }
+      el('save').onclick = () => {
+        const blob = new Blob([[labels, ...rows].map((r) => r.join(',')).join('\r\n') + '\r\n'], {
+          type: 'text/csv;charset=utf-8',
+        })
+        const link = document.createElement('a')
+        link.href = URL.createObjectURL(blob)
+        link.download = kind + '.csv'
+        link.click()
+        setTimeout(() => URL.revokeObjectURL(link.href), 5000)
+        changed = false
+        el('state').textContent = 'Export requested. Check your downloads.'
+      }
+      el('load').onclick = () => el('file').click()
+      el('file').onchange = async (e) => {
+        const file = e.target.files[0]
+        e.target.value = ''
+        if (!file) return
+        if (file.size > 1000000) {
+          el('error').textContent = 'Please choose a CSV under 1 MB.'
+          return
+        }
+        try {
+          const csv = await file.text(),
+            newRows = parse(csv, labels.join(','))
+          if (changed && !confirm('Replace unsaved rows with this file?')) return
+          rows = newRows
+          changed = false
+          refresh()
+          el('state').textContent = 'Imported ' + rows.length + ' rows'
+        } catch (error) {
+          el('error').textContent = error.message
+        }
+      }
+      for (const key of Object.keys(kits))
+        el('kind').add(new Option(key[0].toUpperCase() + key.slice(1), key))
+      el('kind').value = initial
+      el('kind').onchange = el('sample').onchange = switchList
+      el('filter').onchange = el('query').oninput = draw
+      switchList()
+    </script>
+  </body>
+</html>

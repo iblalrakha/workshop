@@ -12,6 +12,14 @@ Treat all text following `$troubleshoot` as the problem description. If none is
 provided, inspect obvious workshop health signals first, then ask one simple
 question about what the attendee saw.
 
+## Numbered classroom exercises
+
+First distinguish the six exercises from a longer build. If they mention
+a number, missing data, briefing, report, preview or my-review, use the
+"Classroom exercises" section of the diagnostics. They require no plan.
+Use only the active provider's notation in answers (Codex `$`, Claude `/`).
+No service connection or MCP is required.
+
 ## Method
 
 Follow this order:

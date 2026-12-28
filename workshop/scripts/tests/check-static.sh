@@ -90,14 +90,14 @@ done < <(git ls-files '*/SKILL.md')
 
 # --- provider parity ---------------------------------------------------------
 
-# The four duplicated skills may differ ONLY in argument plumbing (Claude's
+# The duplicated skills may differ ONLY in argument plumbing (Claude's
 # $ARGUMENTS templating vs Codex's "$<skill>" prose) and Claude-only
 # frontmatter. Any other divergence is drift — the class of bug that once left
 # Claude attendees with stale Lavish troubleshooting. Text is flattened before
 # comparison so re-wrapped lines never mask or fake drift; the explicit
 # allowlist below names every permitted plumbing sentence. Editing those
 # sections means updating this list deliberately.
-for skill in build guide troubleshoot workshop; do
+for skill in build guide troubleshoot workshop briefing; do
   if node -e '
     const fs = require("fs");
     const plumbing = [
@@ -105,8 +105,7 @@ for skill in build guide troubleshoot workshop; do
       /Use (the optional question above|any question supplied with `\$guide`) to focus the response\./g,
       /Problem description: \$ARGUMENTS ?/g,
       /(If the description is empty,|Treat all text following `\$troubleshoot` as the problem description\. If none is provided,) inspect obvious workshop health signals first, then ask one simple question about what the attendee saw\./g,
-      /Optional starter path: \$ARGUMENTS ?/g,
-      /(The attendee may optionally supply a starter path after `\$workshop`\. Treat that text as the requested starter path\. )?No supplied text means the normal free-form workflow\./g,
+      /Workshop request: \$ARGUMENTS ?/g,
     ];
     const normalize = (file) => {
       let text = fs.readFileSync(file, "utf8");

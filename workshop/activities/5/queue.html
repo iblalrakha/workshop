@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The What-If Machine</title>
+    <style>
+      /* STYLE */
+      #desk {
+        background: #113f3b;
+        color: white;
+        padding: clamp(16px, 4vw, 32px);
+        border-radius: 18px;
+      }
+      #desk small {
+        color: #c1e6da;
+      }
+      #desk h2 {
+        font:
+          normal clamp(1.6rem, 4vw, 2.4rem) / 1.2 Georgia,
+          serif;
+      }
+      #desk .row {
+        align-items: start;
+      }
+      #desk .row div {
+        display: grid;
+        gap: 4px;
+      }
+      #people {
+        display: grid;
+        grid-template-columns: repeat(20, 1fr);
+        gap: 8px;
+        margin: 24px 0;
+      }
+      .guest {
+        display: block;
+        aspect-ratio: 1;
+        background: #a6e5c2;
+        border-radius: 50%;
+      }
+      .late {
+        border-radius: 3px;
+        background: #ffc66c;
+      }
+      .waiting {
+        background: none;
+        border: 2px solid #fff;
+      }
+      .legend {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 0.88rem;
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .legend i {
+        width: 13px;
+      }
+      output {
+        font-weight: 400;
+        color: var(--pine);
+      }
+      #verdict {
+        margin: 12px 0 0;
+        font-weight: 650;
+      }
+      @media (max-width: 620px) {
+        #people {
+          grid-template-columns: repeat(10, 1fr);
+          gap: 7px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><span class="brand">The What-If Machine</span><small>Fictional scenarios</small></header>
+      <div class="row">
+        <h1 id="question">Can you beat the queue?</h1>
+        <label
+          >Experiment<select id="model">
+            <option>Community event</option>
+            <option>Clinic reception</option>
+            <option>Contact centre</option>
+            <option>Restaurant desk</option>
+            <option>Small business</option>
+            <option>Project delivery</option>
+          </select></label
+        >
+      </div>
+      <div id="calculator" hidden>
+        <p class="lead" id="challenge"></p>
+        <div class="panel grid" id="parameters"></div>
+        <div id="outcome" class="panel" role="status"></div>
+        <nav>
+          <button id="change">Try a change</button
+          ><button id="original">Restore original figures</button>
+        </nav>
+        <p class="note" id="assumptions"></p>
+      </div>
+      <div id="queue">
+        <p class="lead">
+          Start at 09:00. Finish serving everyone by 10:00. Nobody should wait more than ten minutes to
+          start service. When would you bring in a helper?
+        </p>
+        <section class="panel grid">
+          <label
+            >Arrivals<select id="pattern">
+              <option value="0">Original coach</option>
+              <option value="1">Late coach</option>
+            </select></label
+          >
+          <label
+            >Helper shift <output id="shift" for="start"></output
+            ><input type="range" id="start" min="0" max="40" step="5" value="0"
+          /></label>
+          <label
+            >Extra people at peak <output id="extraValue" for="extra"></output
+            ><input type="range" min="0" max="20" step="5" value="0" id="extra"
+          /></label>
+        </section>
+        <section id="desk">
+          <div class="row" aria-live="polite">
+            <div>
+              <small>Served by 10:00</small>
+              <h2 id="inside"></h2>
+            </div>
+            <div>
+              <small>Longest wait</small>
+              <h2 id="wait"></h2>
+            </div>
+            <div>
+              <small>Last finish</small>
+              <h2 id="last"></h2>
+            </div>
+          </div>
+          <div id="people" role="img" aria-label="Check-in results"></div>
+          <div class="legend">
+            <span><i class="guest"></i><b id="quick"></b> within target</span>
+            <span><i class="guest late"></i><b id="slow"></b> served, long wait</span>
+            <span><i class="guest waiting"></i><b id="outside"></b> still waiting</span>
+          </div>
+          <p id="verdict" role="status"></p>
+        </section>
+        <nav>
+          <button id="more">Add a permanent desk</button><button id="reset">Original rota</button>
+        </nav>
+        <p id="note" class="note"></p>
+        <details>
+          <summary>How is this calculated?</summary>
+          <p>
+            People join in arrival order. Each desk serves one person per minute. Service takes one
+            minute to finish. Permanent desks keep working after ten. The helper works twenty minutes.
+            Wait excludes service and includes those still waiting at ten.
+          </p>
+          <p>
+            Each shape represents one person. A hollow shape takes precedence over the wait category for
+            anyone still waiting. These invented arrivals illustrate a rule. A real service will vary.
+          </p>
+        </details>
+      </div>
+    </main>
+    <script>
+      const { arrivals, models } = /* DATA */
+      const el = (id) => document.getElementById(id)
+      const clock = (m) =>
+        String(9 + Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0')
+      let desks = 1
+      function simulate(counts, start, desks) {
+        const queue = [],
+          results = []
+        for (let m = 0; m < counts.length || queue.length; m++) {
+          for (let j = 0; j < (counts[m] || 0); j++) queue.push(m)
+          const available = desks + Number(m >= start && m < start + 20)
+          for (let j = 0; j < available && queue.length; j++)
+            results.push({ wait: m - queue.shift(), finish: m + 1 })
+        }
+        return results
+      }
+      function draw() {
+        const start = Number(el('start').value),
+          extra = Number(el('extra').value)
+        const choice = el('pattern').value
+        const service = models.services[model.selectedIndex]
+        const counts = model.selectedIndex === 0 ? arrivals[choice].slice() : Array(60).fill(1)
+        if (model.selectedIndex !== 0) counts[service.peak[choice]] += service.extra
+        const peak = counts.indexOf(Math.max(...counts))
+        counts[peak] += extra
+        const results = simulate(counts, start, desks)
+        const longest = Math.max(...results.map((r) => r.wait))
+        const inside = results.filter((r) => r.finish <= 60).length
+        const slow = results.filter((r) => r.finish <= 60 && r.wait > 10).length
+        el('shift').textContent = clock(start) + ' – ' + clock(start + 20)
+        el('extraValue').textContent = extra
+        el('inside').textContent = inside + ' / ' + results.length
+        el('wait').textContent = longest + ' min'
+        el('last').textContent = clock(results.at(-1).finish)
+        el('quick').textContent = inside - slow
+        el('slow').textContent = slow
+        el('outside').textContent = results.length - inside
+        el('people').replaceChildren(
+          ...results.map((r) => {
+            const mark = document.createElement('i')
+            mark.className = 'guest' + (r.finish > 60 ? ' waiting' : r.wait > 10 ? ' late' : '')
+            return mark
+          }),
+        )
+        el('people').setAttribute(
+          'aria-label',
+          inside +
+            ' served including ' +
+            slow +
+            ' long waits. ' +
+            (results.length - inside) +
+            ' still waiting.',
+        )
+        el('verdict').textContent =
+          inside === results.length && longest <= 10
+            ? 'Both targets met.'
+            : [
+                inside < results.length ? 'Some people are still waiting at ten.' : '',
+                longest > 10 ? 'The wait exceeds ten minutes.' : '',
+              ]
+                .join(' ')
+                .trim()
+        el('more').textContent = desks === 1 ? 'Add a permanent desk' : 'Remove the extra desk'
+        el('note').textContent =
+          desks +
+          ' permanent ' +
+          (desks === 1 ? 'desk' : 'desks') +
+          ' · Peak arrival at ' +
+          clock(peak) +
+          ' · ' +
+          counts[peak] +
+          ' ' +
+          service.unit +
+          ' that minute'
+      }
+      for (const id of ['start', 'extra', 'pattern']) el(id).oninput = draw
+      el('more').onclick = () => {
+        desks = 3 - desks
+        draw()
+      }
+      el('reset').onclick = () => {
+        desks = 1
+        for (const k of ['start', 'extra', 'pattern']) el(k).value = 0
+        draw()
+      }
+      const model = el('model')
+      function experiment(changed = false) {
+        const index = model.selectedIndex,
+          business = index === 4,
+          queue = index < 4
+        el('calculator').hidden = queue
+        el('queue').hidden = !queue
+        el('question').textContent = queue
+          ? 'Can you beat the queue?'
+          : business
+            ? 'Can you break even?'
+            : 'Can we finish on time?'
+        if (queue) {
+          el('pattern').options[0].text = index === 0 ? 'Original coach' : 'Original arrivals'
+          el('pattern').options[1].text = index === 0 ? 'Late coach' : 'Later rush'
+          el('reset').click()
+          return
+        }
+        const fields = business
+          ? ['Price per place (£)', 'Cost per place (£)', 'Fixed costs (£)', 'Places sold']
+          : ['Design (days)', 'Venue setup (days)', 'Rehearsal (days)', 'Deadline (days)']
+        const values = models[business ? 'business' : 'project'][changed ? 'changed' : 'baseline']
+        el('challenge').textContent = business
+          ? 'How many places must a small class sell to cover its costs?'
+          : 'Design and venue setup can run together. Rehearsal needs both. Which task would you speed up?'
+        el('change').textContent = business ? 'Costs rise' : 'Venue slips two days'
+        el('assumptions').textContent = business
+          ? 'One fictional event. Costs per place are constant. No tax or discounts.'
+          : 'Separate teams. Each activity takes whole working days. No extra delay between tasks.'
+        const inputs = values.map((value, i) => {
+          const input = document.createElement('input')
+          input.type = 'number'
+          input.min = 0
+          input.max = 100000
+          input.required = true
+          input.value = value
+          input.oninput = recalculate
+          return input
+        })
+        el('parameters').replaceChildren(
+          ...fields.map((name, i) => {
+            const label = document.createElement('label')
+            label.append(name, inputs[i])
+            return label
+          }),
+        )
+        function recalculate() {
+          const out = el('outcome')
+          if (inputs.some((field) => !field.validity.valid)) {
+            out.textContent = 'Use a whole number from 0 to 100,000 in each box.'
+            return
+          }
+          const [a, b, c, d] = inputs.map((field) => Number(field.value))
+          if (business) {
+            const profit = (a - b) * d - c
+            const target =
+              a > b
+                ? 'Break-even at ' + Math.ceil(c / (a - b)) + ' places.'
+                : c === 0
+                  ? 'Fixed costs are zero.'
+                  : 'Sales cannot cover fixed costs at this price.'
+            out.textContent =
+              (profit >= 0 ? 'Surplus' : 'Shortfall') +
+              ' of £' +
+              Math.abs(profit).toLocaleString('en-GB') +
+              '. ' +
+              target
+          } else {
+            const days = Math.max(a, b) + c
+            out.textContent =
+              days +
+              ' days in total. ' +
+              Math.abs(d - days) +
+              (d >= days ? ' days to spare.' : ' days late.') +
+              (a === b
+                ? ' Both routes take equally long.'
+                : a > b
+                  ? ' Design sets the pace.'
+                  : ' Venue setup sets the pace.')
+          }
+        }
+        recalculate()
+      }
+      model.onchange = () => experiment()
+      el('change').onclick = () => experiment(true)
+      el('original').onclick = () => experiment()
+      experiment()
+    </script>
+  </body>
+</html>

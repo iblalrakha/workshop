@@ -8,7 +8,7 @@
     "CODEGRAPH_NO_UPDATE_CHECK": "1"
   },
 
-  "forwardPorts": [4387],
+  "forwardPorts": [4387, 5173],
 
   "portsAttributes": {
     "4387": {
@@ -16,8 +16,8 @@
       "onAutoForward": "silent"
     },
     "5173": {
-      "label": "App Preview (Vite)",
-      "onAutoForward": "notify"
+      "label": "Workshop preview",
+      "onAutoForward": "silent"
     }
   },
 

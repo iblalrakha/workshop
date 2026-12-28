@@ -20,6 +20,15 @@ If your provider sandbox isolates networking per command (Codex `workspace-write
 
 If the attendee invoked this skill with a request (text after the command), build an HTML artifact for that request now. If not, infer what to visualize from the conversation.
 
+## Numbered exercises
+
+For a requested visual review of an existing exercise use the local static
+file `workshop/scripts/lavish-review open my-work/N/index.html` with its actual
+number. Keep that file in place. For reports change the findings or working
+generator and render again before replying. For register and simulation changes
+edit the working page. Never edit the original kit or use the preview URL as
+the review target.
+
 ## What can be reviewed
 
 - **A Vite web application** — `workshop/scripts/lavish-review open <project-root>`. This builds the app, produces a self-contained sandbox-safe review artifact (CSS, JavaScript, and local assets inlined; an in-memory Web Storage fallback added for the review sandbox only), and opens the review. Never hand-edit or commit the generated artifact.
