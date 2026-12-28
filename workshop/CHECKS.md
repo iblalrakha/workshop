@@ -5,7 +5,7 @@ No model or account is required for the deterministic checks. Run from
 the root in a clean copy. The first command uses disposable work directories.
 
 ```sh
-node --test workshop/scripts/tests/classroom.test.mjs
+node --test workshop/scripts/tests/classroom.test.mjs workshop/scripts/tests/save.test.mjs
 workshop/scripts/lavish-verify static
 workshop/scripts/lavish-verify artifacts
 ```
@@ -19,7 +19,31 @@ checks the links, downloads, responsive widths, CSV round trip, six models
 and queue calculations against a second algorithm. The simulated Codespaces
 hostname checks link construction only. No browser files go in Git.
 
+## Saving and recovery
+
+The dev container starts one saver on each launch. The tests use a disposable
+bare Git repository for transport and a fake GitHub response for ownership and
+visibility. They also start the actual background process. They never push
+your working tree. Run the tests on Linux with Node 22+, Git and flock.
+
+`node workshop/save.mjs status` reads local confirmation. `wait` gives the
+background process time to catch up. `start` restarts a stopped saver and
+a lock prevents duplicates. Normal pushes are restricted to the matching
+personal private copy on its default branch. No new login or GitHub Action.
+The save set contains the supplied working files, reports, plain-text policy
+drafts, exercise memory and rules, installed review skill and browser demo
+state. Imported rows and chat history stay out. Project steps use their own
+reviewed commits. A protected branch, suspected secret, unrelated pending
+commit or newer remote work pauses backup. Keep the Codespace and ask for help.
+
 ## Live rehearsal in a new Codespace
+
+Create a **private personal repository** using the template link first. Start
+the Codespace in that copy. Confirm saving is ready in Guide. After an edit
+ask “Is my work on GitHub?” and check the linked commit. Change a demo status,
+refresh, then check the corresponding saved session. Verify a new Codespace
+from the same private repo can reopen the last result. Keep the first one
+until the second one confirms recovery.
 
 1. Open the Codex extension. Sign in and start a local chat on the lowest
    intended model. Type `$guide`. Ask for the repository purpose and scenarios,

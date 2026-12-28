@@ -1,5 +1,10 @@
 # Showing the room around
 
+Send the room [this copy link](https://github.com/iblalrakha/workshop/generate).
+Pause until everyone sees **their own username** and **Private** on GitHub.
+Open **Code → Codespaces → Create codespace** on each person's copy. Wait for
+VS Code, open Codex and sign in with ChatGPT. Nobody needs the terminal.
+
 In Codex type `$guide` and select the skill. In Claude Code use `/guide`.
 "What's this repo about? What are the different scenarios?" gives the same
 tour even halfway through a project. Use `$guide 1`, then "next" in that
@@ -21,6 +26,10 @@ The first two exercises suit a short warm-up. Allow longer for customisation,
 testing and discussion in 3–6. Keep the second inputs for the reveal.
 Ask "catch me up" to take the default first pass. No one has to finish an
 earlier activity or create a second Codespace. A fresh chat uses the same files.
+
+After the first briefing ask **Is my work on GitHub?** Open the confirmed
+save link and show the room their own work. On a warning keep the Codespace
+and ask **Help me save my work**. Never use the instructor's copy for this test.
 
 For a closing demonstration ask "What did we make? Give me one way to use
 it next week and a copy to take home." Download before deleting a Codespace.

@@ -82,7 +82,9 @@ two plain sentences.
 
 Summarize the proposed goal, audience, maximum-three features, stack, and what
 will deliberately be left out. Ask the attendee to approve or amend this
-summary. Do not write the final plan until they approve it.
+summary. Explain that their approved plan and completed steps are saved
+to their own private GitHub copy. Check `node workshop/save.mjs status` first
+and flag any local-only status. Do not write the final plan until approved.
 
 ## 5. Write the persistent plan
 
@@ -151,7 +153,11 @@ Make the final step a meaningful final verification/review step so the build
 workflow can always use the `workshop-reviewer` subagent before declaring it
 done.
 
-Do not commit the plan and do not start building.
+Check the approved plan for confidential information and verify it against
+the agreed scope. Save only this approved file with `git add -- workshop/PLAN.md`
+then `git commit --only -m "workshop: approve plan" -- workshop/PLAN.md`.
+Preserve any unrelated staging. Do not commit pre-existing work. Check
+`node workshop/save.mjs wait`. Do not push manually or start building.
 
 If a workshop environment or tooling fault prevents planning, describe it in a
 few words and tell the attendee to run Claude `/troubleshoot <description>` or
@@ -159,13 +165,6 @@ Codex `$troubleshoot <description>` in a fresh session.
 
 ## 6. End clearly
 
-Keep the closing message short:
-
-“Your plan is ready in `workshop/PLAN.md`.
-
-Now start a NEW AI session.
-
-Claude Code: `/build`
-Codex: `$build`
-
-The new session will read the plan and continue from there.”
+Say the plan is ready, report its actual save result and give just one next
+action. For a successful save, open a fresh chat and use the active provider's
+build command. For a failed save, keep this Codespace and offer troubleshoot.
