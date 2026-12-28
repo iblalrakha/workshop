@@ -17,7 +17,8 @@ Claude `/workshop`). One simple next action. Keep paths and logs internal.
    Brain experience mean 1. "Resume" uses `node workshop/practice.mjs status`.
    For an ambiguous selection ask one question. Never pass free text to a shell.
    The six work independently even with a project in progress. No planning
-   interview, build, commit or new session to start these exercises.
+   interview, build or new session is required. The Codespace saves recognised
+   files automatically. Follow the saving check in RUN.md.
 3. For their own idea, or an original starter, read `workshop/PROJECT.md`
    instead. Community Events Board maps to `workshop/starters/community-events`
    and standalone Second Brain Lite to `workshop/starters/second-brain`.

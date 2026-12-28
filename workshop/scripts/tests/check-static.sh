@@ -155,10 +155,12 @@ done
 
 # --- tracked-state hygiene ---------------------------------------------------
 
-if git ls-files | grep -qE '^\.lavish/|^workshop/PLAN\.md$|\.tsbuildinfo$'; then
-  fail "tracked attendee/session state found (.lavish/, workshop/PLAN.md, or *.tsbuildinfo)"
+if git ls-files | grep -qE '^\.lavish/|^\.workshop-local/|\.tsbuildinfo$'; then
+  fail "tracked session or generated state found"
+elif [ "${GITHUB_REPOSITORY:-iblalrakha/workshop}" = "iblalrakha/workshop" ] && git ls-files | grep -qE '^workshop/PLAN\.md$|^my-work/|^\.(agents|claude)/skills/my-review/'; then
+  fail "attendee work found in the original template"
 else
-  ok "no tracked attendee or generated state"
+  ok "session data excluded and learner work kept out of the original template"
 fi
 
 if git ls-files | grep -qE 'node_modules/'; then

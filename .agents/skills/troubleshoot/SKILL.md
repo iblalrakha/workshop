@@ -74,7 +74,8 @@ Never:
   the container as a first guess;
 - bypass provider limits, pretend an external failure can be repaired locally,
   or configure Lavish public sharing;
-- automatically commit or push.
+- stage files, run a manual push or bypass the Codespace safety checks.
+  For an interrupted save follow the Git and GitHub route in diagnostics.
 
 If tracked files change, preserve unrelated work and show the focused diff. The
 `build` skill remains the only workflow that automatically commits a completed

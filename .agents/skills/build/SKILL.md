@@ -1,11 +1,11 @@
 ---
 name: build
-description: Continue a workshop MVP from workshop/PLAN.md by safely completing, verifying, documenting, and locally committing exactly one unfinished plan step. Use for each fresh build session. Never push and never work ahead.
+description: Continue a workshop MVP from workshop/PLAN.md by safely completing, verifying, documenting, and locally committing exactly one unfinished plan step. Use for each fresh build session. Let the Codespace back up each verified step. Never work ahead.
 ---
 
 # Build One Workshop Step
 
-Complete exactly one plan step, save it in one local commit, then stop. The
+Complete exactly one plan step, commit it, check automatic saving, then stop. The
 repository is the memory; never rely on earlier chat history.
 
 ## 1. Find the plan first
@@ -77,7 +77,8 @@ Never claim work is locally committed without Git evidence.
 
 When the all-`DONE` state is valid, make no code or plan changes. State that
 the MVP is complete, how to run it, what was built, that work is locally
-committed, and that pushing is manual.
+committed, and the result of `node workshop/save.mjs wait`. Only say saved to
+GitHub with the confirmed link.
 
 ## 4. Implement the smallest solution
 
@@ -146,7 +147,7 @@ Keep the plan concise. Never paste raw logs into it.
 If genuinely blocked, set the current step to `BLOCKED`, add one short reason,
 tell the attendee what is needed, and stop. Never mark blocked work `DONE`.
 
-## 9. Commit locally and stop
+## 9. Commit the step and check automatic saving
 
 After a successful plan update, inspect `git status --short` and focused diffs.
 Stage only explicit implementation paths for this step, closely related
@@ -164,24 +165,22 @@ staged patch is unchanged. If the commit cannot be isolated confidently, leave
 the current step `IN PROGRESS`, explain the conflict, and ask the attendee
 instead of modifying their index.
 
-Create one local commit with a simple message such as
-`workshop: complete W02 task creation`. Do not create an empty commit. If Git
+Create one local commit. Start the message with `workshop: complete W02`
+using the actual step ID, e.g. `workshop: complete W02 task creation`.
+The Codespace recognises this format and the updated plan for backup. Do not create an empty commit. If Git
 cannot commit, leave every implementation change intact, change this step back
 to `IN PROGRESS`, and add a concise `Commit pending:` note with the exact
 failure and explicit step-owned staged paths. Stage only the updated
 `workshop/PLAN.md` again so the staged plan does not falsely say `DONE`.
 Preserve every unrelated initial staged path, explain the problem, and ask the
-attendee for the one action needed. Never push.
+attendee for the one action needed. Do not push manually.
 
-After committing, get the short commit hash and stop. Do not begin the next
-step or offer to continue it. End with this compact format:
+After a successful commit check `node workshop/save.mjs wait`. A local commit
+and a GitHub backup are separate outcomes. If backup is pending or failed,
+preserve the verified commit and its DONE status. Keep the Codespace and
+suggest troubleshoot. Never ask the attendee to type a Git command.
 
-“✓ W02 complete
-✓ Verified
-✓ Saved in Git commit abc1234
-✓ Nothing was pushed
-
-Next: start a NEW AI session and run:
-
-Claude: `/build`
-Codex: `$build`”
+Give one sentence on what works, the save result with the GitHub link when
+confirmed, and one next action. If another step remains, start a fresh chat
+with the active provider's build command. If finished, explain how to open
+the result. Stop here.

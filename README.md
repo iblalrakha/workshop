@@ -4,20 +4,34 @@ What needs your attention after two weeks away? Can six spreadsheets become
 one reliable weekly report? Pick a problem, use the supplied fictional files
 and leave with something you can reuse. No coding experience needed.
 
-## Start here
+## First time? Make your own copy
 
-1. Open this repository in **GitHub Codespaces** and wait for
-   `Post-create setup complete.`
-2. In VS Code open **Codex** and sign in with ChatGPT. Work in this Codespace.
-3. In the **Codex chat** type `$guide` and choose the skill. Try this prompt.
+1. [Create your workshop copy](https://github.com/iblalrakha/workshop/generate).
+   On the template this is **Use this template → Create a new repository**.
+   Choose **your own account** as Owner, name it `my-workshop`, select
+   **Private** and click **Create repository**. Leave the other settings alone.
+2. Check the name at the top starts with **your GitHub username**.
+   On that page choose **Code → Codespaces → Create codespace on main**.
+   Wait for setup to finish. A Codespace is your own workspace in the browser.
+3. In the left sidebar of VS Code open **Codex** and sign in with ChatGPT.
+   If you cannot see it, look under **…**. Stay in this workspace.
+4. Paste this into the **Codex chat**. You can leave the terminal alone.
 
 ```text
 $guide What is this repo about? What are the different scenarios?
 ```
 
-Ask "Tell me about number 1" and then "Next" to hear the tour without
-starting anything. Type `$workshop 1` to try the first exercise. Speak normally
-from there. "You choose" and "Catch me up" are both fine.
+If the command picker is confusing, just type **Show me the workshop guide**.
+To try the first exercise, say **Start exercise 1**. To hear about it first,
+say **Tell me about number 1** and then **Next**.
+
+**Use fictional information only.** The workshop automatically saves exercise
+files, demo notes you ask it to remember, approved plans and completed build
+steps to your own private GitHub copy. It leaves chats, logins and files you
+import in the browser out of the backup. Never use patient or client records,
+passwords or private correspondence.
+
+## Pick one exercise
 
 | Level | What you'll make | Start in Codex |
 | --- | --- | --- |
@@ -28,33 +42,25 @@ from there. "You choose" and "Catch me up" are both fine.
 | Advanced | A queue simulator for testing a staffing decision | `$workshop 5` |
 | Advanced | Your own review skill, tested on new examples | `$workshop 6` |
 
-In Codex, use the dollar sign for skills. If the picker is missing, ask
-“Use the workshop guide and show me the six scenarios.”
+## Getting help and coming back
 
-**Lost?** Try `$guide What should I do next?` **Something broken?** Try
-`$troubleshoot My preview won't open`. Describe what you see.
+- **Stuck?** Say “I'm stuck” and describe what happened. Or type
+  `$troubleshoot My preview won't open`. You can ask for one step at a time.
+- **Viewing a result?** Click the private link in chat. For a visual change,
+  ask “Can I point at it?” In Lavish, select an element, describe the change,
+  send it and finish with **Send & End**. Use the normal link to try it.
+- **Leaving?** Ask **Is my work on GitHub?** Wait for **Saved to GitHub** and
+  the link to your copy. If you see “Only in this Codespace”, keep it and say
+  **Help me save my work**. No Git commands, extra keys or apps are needed.
+- **Coming back?** Open **your copy** on GitHub. Choose **Code → Codespaces**
+  and click the existing workspace name. Ask **Where did I get to?** A new
+  workspace from your copy can also open work already saved to GitHub.
+- **Want an offline copy?** Ask for a download. In the register use **Export all
+  rows** for your spreadsheet. Imported CSVs and offline edits stay in your
+  browser. Export those edits before closing the page.
 
-Using **Claude Code** instead? Type `/guide`, `/workshop 1` or
-`/troubleshoot`. Use one assistant. The six activities need no personal
-documents, API keys, external accounts beyond GitHub and your chosen assistant,
-or optional connections. [Presenter prompts](workshop/PRESENT.md) are available
-for a walkthrough.
-
-## See it and keep it
-
-Use the private link the assistant gives you. For a visual change, say
-"Can I point at it?" In Lavish select an element, describe the change, send it
-and finish with **Send & End**. Return to the regular preview to use your tool.
-
-Ask "Give me a copy to take home." Download your report or app. Save edited
-register rows separately with **Export all rows**. For scripts and notes,
-download the relevant folder inside **my-work** from the VS Code file list.
-These files live in your Codespace and are excluded from Git. Stopping a
-Codespace stops its preview. Reopen the same Codespace and ask the assistant
-to reopen the exercise. **Download before deleting the Codespace.**
-
-Never use real client or patient records, passwords, tokens or private
-correspondence in these exercises. Keep both preview ports private.
+For the person leading the session, see the [presenter prompts](workshop/PRESENT.md).
+Claude Code users can use `/guide`, `/workshop 1` and `/troubleshoot`.
 
 ## Want to build your own project?
 
@@ -62,8 +68,6 @@ Try `$workshop I want to build a reading list`. The original longer builds
 are still available with `$workshop Community Events Board` or
 `$workshop Second Brain Lite`. Approve the plan, open a fresh chat and run
 `$build` (Claude Code `/build`). Repeat in a new chat for each step.
-Only this longer route uses `workshop/PLAN.md` and automatic local commits.
-Nothing is pushed automatically. Back up work to a repository you control
-before deleting your Codespace.
+Each completed step is checked and saved to your private copy.
 
 [Technical checks and maintenance](workshop/CHECKS.md) · [MIT licence](LICENSE)

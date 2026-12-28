@@ -53,7 +53,8 @@ try {
     errors = []
   await page.setRequestInterception(true)
   page.on('request', (req) => {
-    if (req.url().startsWith(origin + '/') || /^(blob:|data:)/.test(req.url())) return req.continue()
+    if (req.url().startsWith(origin + '/') || /^(blob:|data:)/.test(req.url()))
+      return req.continue()
     errors.push('Unexpected external request blocked')
     return req.abort()
   })
@@ -93,7 +94,44 @@ try {
     console.log('ok: preview, download and widths for ' + n)
   }
 
+  const persisted = () =>
+    page.waitForFunction(
+      () => document.getElementById('backup')?.textContent.includes('Saved in this Codespace'),
+      { timeout: 5000 },
+    )
+  const stateFile = (n) => readFileSync(join(cwd, 'my-work', String(n), 'session.json'), 'utf8')
+  const sessionUrl = origin + '/4/session'
+  assert.equal((await fetch(sessionUrl, { method: 'POST', body: '{}' })).status, 403)
+  const stale = await browser.newPage()
+  await stale.goto(origin + '/4/')
   await page.goto(origin + '/4/')
+  const live = await (await fetch(origin + '/4/')).text()
+  const key = live.match(/,"([a-f0-9-]{36})"\)<\/script>/)?.[1]
+  assert(key)
+  const headers = {
+    Origin: origin,
+    'X-Workshop': key,
+    'Content-Type': 'application/json',
+    'If-Match': 'new',
+  }
+  assert.equal(
+    (await fetch(sessionUrl, { method: 'POST', headers, body: '{"path":"/tmp/bad"}' })).status,
+    400,
+  )
+  assert.equal(
+    (
+      await fetch(sessionUrl, {
+        method: 'POST',
+        headers: { ...headers, Origin: 'https://example.invalid' },
+        body: '{}',
+      })
+    ).status,
+    403,
+  )
+  assert.equal(
+    (await fetch(sessionUrl, { method: 'POST', headers, body: 'a'.repeat(62000) })).status,
+    413,
+  )
   const lists = await page.$$eval('#kind option', (nodes) => nodes.map((n) => n.value))
   assert.equal(lists.length, 7)
   for (const name of lists)
@@ -132,16 +170,38 @@ try {
     await wait(50)
   }
   assert.match(readFileSync(file, 'utf8'), /Nia Khan,First aid,2026-09-08,Done/)
+  await persisted()
+  const stored = stateFile(4)
+  assert.equal(JSON.parse(stored).data.lists['training-0'].length, 5)
   await page.reload()
+  assert.match(await text('#count'), /5 of 5/)
+  assert.match(await text('#rows'), /Taylor/)
+  await stale.click('#rows button')
+  await stale.waitForFunction(() =>
+    document.getElementById('backup').textContent.includes('Could not save'),
+  )
+  assert.equal(stateFile(4), stored)
+  await stale.close()
+  writeFileSync(file, readFileSync(file, 'utf8').replace('Taylor', 'BrowserOnly'))
   const picker = await page.$('#file')
   await picker.uploadFile(file)
-  await page.waitForFunction(() => document.getElementById('count').textContent.includes('5 of 5'))
+  await page.waitForFunction(() =>
+    document.getElementById('rows').textContent.includes('BrowserOnly'),
+  )
+  await page.click('#rows button')
+  assert.equal(stateFile(4), stored)
+  assert.doesNotMatch(await (await fetch(origin + '/4/download')).text(), /BrowserOnly|Taylor/)
+  await page.click('#save')
   writeFileSync(file, 'Learner,Course,Due,Status\nTaylor,Maths,2026-02-30,Open')
   await picker.uploadFile(file)
   await page.waitForSelector('#error:not(:empty)')
   assert.match(await text('#count'), /5 of 5/)
   console.log('ok: 14 samples, search, status, add, CSV round trip and invalid input')
 
+  assert.equal(stateFile(4), stored)
+  console.log(
+    'ok: register edits survive refresh, stale tabs are rejected, imports stay in the browser',
+  )
   await page.goto(origin + '/5/')
   for (const choice of ['0', '1']) {
     const counts = readFileSync(
@@ -211,8 +271,21 @@ try {
   assert.match(await text('#outcome'), /7 days in total/)
   await page.click('#change')
   assert.match(await text('#outcome'), /9 days in total/)
+  await persisted()
+  await page.reload()
+  assert.match(await text('#outcome'), /9 days in total/)
+  assert.equal(JSON.parse(stateFile(5)).data.model, 5)
   await page.select('#model', 'Community event')
   assert.equal(await text('#inside'), '65 / 80')
+  await page.select('#pattern', '1')
+  await page.click('#more')
+  await persisted()
+  const result = await text('#inside')
+  await page.reload()
+  assert.equal(await text('#inside'), result)
+  assert.equal(JSON.parse(stateFile(5)).data.desks, 2)
+  assert.equal(await page.$eval('#pattern', (s) => s.value), '1')
+  console.log('ok: calculator and staffing choices survive refresh')
   console.log('ok: all six models, including a loss and an impossible break-even point')
   assert.deepEqual(errors, [])
   console.log('ok: all 18 shifts and arrival patterns, extra desk, surge and reset')

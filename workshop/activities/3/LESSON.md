@@ -16,4 +16,4 @@ with `next` instead of `first`. Compare known completions and unknowns,
 show a real exception, and make clear whether a comparison is fair.
 For a reusable template take home the my-work/3 folder, including the scripts
 and style.css, with a copy of first/README.md and empty example input headers.
-No spreadsheets leave this Codespace.
+The exercise files save to their private copy. Never upload live spreadsheets.

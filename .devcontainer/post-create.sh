@@ -16,7 +16,7 @@ export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
 echo "Environment secrets: use Codespaces secrets or process environment variables."
 
 echo "Configuring rebuild-persistent agent CLI sessions..."
-bash .devcontainer/persist-agent-sessions.sh
+bash .devcontainer/persist-agent-sessions.sh || echo "Optional chat history unavailable. Workshop files still work." >&2
 
 echo "Installing Codex CLI..."
 
@@ -98,11 +98,10 @@ if ! command -v gh >/dev/null 2>&1; then
 elif gh auth status >/dev/null 2>&1; then
   gh auth setup-git >/dev/null 2>&1 \
     || gh auth setup-git --hostname github.com --force >/dev/null 2>&1 \
-    || echo "WARNING: 'gh auth setup-git' failed; run it manually if git asks for a password on push."
-  echo "GitHub CLI authenticated; git credential helper configured."
+    || echo "GitHub setup needs attention. Ask Codex to help save your work."
 else
   echo "NOTE: gh is installed but not authenticated (no Codespaces token, or it has expired)."
-  echo "      Run once in this terminal: gh auth login --web   (then: gh auth setup-git)"
+  echo "Keep this Codespace and ask Codex to help save your work."
 fi
 
 echo "Checking bubblewrap user namespace support..."
