@@ -64,9 +64,9 @@
       <header><span class="brand">Northbank / My register</span><small>Works offline</small></header>
       <h1 id="title">My register</h1>
       <p class="lead">
-        Track open work. Select a status to change it. Export your rows before you switch, reload or
-        close.
+        Select a status to change it. Use fictional records only.
       </p>
+      <p class="note" id="backup" role="status">Export your rows before switching lists or closing this page.</p>
       <nav>
         <label>Register<select id="kind"></select></label>
         <label
@@ -109,8 +109,7 @@
       <p id="format" class="note"></p>
       <p role="alert" id="error"></p>
       <footer>
-        Fictional starter data · Work stays in this tab until you export. Imports replace the rows on
-        screen.
+        Imports stay in this tab. Export imported rows to keep your edits.
       </footer>
     </main>
     <script>
@@ -121,7 +120,18 @@
         rows,
         kind,
         sample,
+        imported = false,
         changed = false
+      const saved = window.workshopData || {lists:{}}
+      const liveNote = 'Demo edits save in this Codespace for backup to your private GitHub copy.'
+      function recordEdit() {
+        changed = true
+        if (!window.keepWork || imported) return
+        saved.selected = kind + '-' + sample
+        saved.lists[saved.selected] = rows
+        window.keepWork(saved)
+        changed = false
+      }
       function validDate(date) {
         return (
           /^\d{4}-\d\d-\d\d$/.test(date) &&
@@ -185,7 +195,7 @@
           button.setAttribute('aria-label', row[0] + ', ' + row[3] + ', change status')
           button.onclick = () => {
             row[3] = row[3] === 'Done' ? 'Open' : 'Done'
-            changed = true
+            recordEdit()
             draw()
           }
           item.append(button)
@@ -210,7 +220,9 @@
         sample = el('sample').value
         const csv = kits[kind][sample]
         labels = csv.split('\n')[0].split(',')
-        rows = parse(csv, labels.join(','))
+        imported = false
+        if(window.keepWork) el('backup').textContent = liveNote
+        rows = saved.lists[kind + '-' + sample] || parse(csv, labels.join(','))
         el('title').textContent = kind[0].toUpperCase() + kind.slice(1) + ' register'
         el('format').textContent =
           'CSV header: ' + labels.join(',') + '. Use YYYY-MM-DD and Open or Done. No quoted fields.'
@@ -226,7 +238,7 @@
           return
         }
         rows.push([...values, 'Open'])
-        changed = true
+        recordEdit()
         refresh()
       }
       el('save').onclick = () => {
@@ -254,6 +266,8 @@
           const csv = await file.text(),
             newRows = parse(csv, labels.join(','))
           if (changed && !confirm('Replace unsaved rows with this file?')) return
+          imported = true
+          el('backup').textContent = 'Imported rows stay in this tab. Export them to keep your edits.'
           rows = newRows
           changed = false
           refresh()
@@ -264,7 +278,9 @@
       }
       for (const key of Object.keys(kits))
         el('kind').add(new Option(key[0].toUpperCase() + key.slice(1), key))
-      el('kind').value = initial
+      const [last, example] = saved.selected?.split('-') || [initial, '0']
+      el('kind').value = last
+      el('sample').value = example
       el('kind').onchange = el('sample').onchange = switchList
       el('filter').onchange = el('query').oninput = draw
       switchList()
