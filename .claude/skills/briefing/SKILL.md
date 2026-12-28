@@ -14,5 +14,7 @@ Distinguish source facts, notes and conflicts. Don't rely on chat history.
 Only an explicit remember request permits an append. Save one short dated
 fictional note with its source (e.g. learner, M43). Preserve existing entries.
 If it corrects a note, reference the superseded one. Ask if unclear. Decline
-secrets, real personal or confidential data. No transcript, commit or push.
-Confirm the saved fact by reading it back. Suggest asking in a fresh chat.
+secrets, real personal or confidential data. Never store a transcript.
+Confirm the note by reading it back. The Codespace backs up this fictional
+file to the attendee's private copy. Check `node workshop/save.mjs wait`
+and distinguish local recall from confirmed backup. Try recall in a fresh chat.
