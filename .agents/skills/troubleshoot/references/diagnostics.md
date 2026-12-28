@@ -143,14 +143,25 @@ few lines that explain the cause.
 
 ## Git and GitHub
 
-- Begin with status, branch, HEAD, remotes, conflicts, identity, and focused
-  diffs. Never print credential material.
-- Preserve dirty work. Do not switch branches, change remotes, resolve ambiguous
-  conflicts, or alter authentication without explaining and asking.
-- Separate local commit failures from remote permission/authentication. An
-  attendee often cannot push to the upstream public repository and may need a
-  fork or a branch/repository they control.
-- `build` may make its one local plan-step commit. Push is always manual.
+1. For “Help me save”, run `node workshop/save.mjs wait`. A link confirms
+   the last matching save. Keep work intact and never ask for a key.
+2. If automatic saving isn't running in an attendee's private Codespace,
+   run `node workshop/save.mjs start` once, then `node workshop/save.mjs wait`.
+   If needed, request permission for the specific command. If the connection
+   dropped, it retries automatically. Recheck before claiming success.
+3. On the original template, another owner's repo or a public copy, explain
+   the README's private copy route. If they have work, help them download it
+   first and keep the old Codespace. Do not create a public repository,
+   change visibility, move work, switch branches or edit remotes for them.
+4. If GitHub or access is unavailable, keep the existing Codespace. Check
+   sign-in and write access without printing credentials or remote URLs.
+   For a privacy warning inspect file **names** first. Do not print secret
+   values. For a conflict check branch, status, staged paths and local versus
+   remote history. Protect unrelated changes. Never force a push, discard
+   changes or attach a different account. Ask the presenter if uncertain.
+5. A saved report, demo register, latest simulation settings or fictional
+   memory can reopen on a fresh copy via workshop and the exercise number.
+   Imported CSVs, exports, chats and edits in offline downloads are separate.
 
 ## Application and dependencies
 
