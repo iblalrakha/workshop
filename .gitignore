@@ -60,7 +60,7 @@ CLAUDE.local.md
 **/.claude/scheduled_tasks.lock
 **/.claude/scheduled_tasks.json
 
-# Local classroom work, fictional notes, and the skill made in exercise 6.
+# Exclude arbitrary files. The private Codespace saver adds only approved workshop paths.
 /my-work/
 /.agents/skills/my-review/
 /.claude/skills/my-review/
