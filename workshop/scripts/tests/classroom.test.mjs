@@ -37,13 +37,13 @@ test('tour, drill-down and independent starts preserve a live project and learne
   const { cmd, read, write, file } = copy()
   write('workshop/PLAN.md', 'Status: IN PROGRESS')
   const tour = cmd('tour')
-  assert.equal(tour.match(/^\d\. /gm).length, 6)
+  assert.equal(tour.match(/^\d\. /gm).length, 7)
   assert.match(tour, /Second Brain/)
   for (const level of ['Beginner', 'Intermediate', 'Advanced']) assert(tour.includes(level))
   assert.match(cmd('status'), /No numbered/)
   assert(!existsSync(file('my-work')))
   const prompts = readFileSync(join(workshop, 'PRESENT.md'), 'utf8')
-  for (const n of [4, 1, 6, 2, 3, 5]) {
+  for (const n of [4, 1, 7, 6, 2, 3, 5]) {
     const work = 'my-work/' + n
     assert(prompts.includes('| ' + n + ' |'))
     assert(read('workshop/activities/' + n + '/LESSON.md').length > 250)
@@ -58,7 +58,7 @@ test('tour, drill-down and independent starts preserve a live project and learne
     assert.equal(read('workshop/PLAN.md'), 'Status: IN PROGRESS')
   }
   assert.throws(() => cmd('start', '../'))
-  assert.throws(() => cmd('start', '7'))
+  assert.throws(() => cmd('start', '8'))
 })
 
 test('holiday and policy evidence, deliberate memory, second-round isolation and safe re-entry', () => {

@@ -5,6 +5,8 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import {
   cpSync,
+  readdirSync,
+  existsSync,
   mkdtempSync,
   mkdirSync,
   writeFileSync,
@@ -109,7 +111,7 @@ esac
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   return { home, env, git, bare, write, metadata, save, lesson, original, fresh }
 }
-test('a new private copy saves all six journeys and survives a fresh clone', (t) => {
+test('a new private copy saves exercises 1 to 6 and survives a fresh clone', (t) => {
   const { git, lesson, save, bare, write, original, fresh, home } = setup(t)
   assert.match(save(), /Ready/)
   assert.equal(git('rev-parse', 'HEAD'), original)
@@ -282,7 +284,7 @@ test('startup worker automatically pushes later edits and reports real status', 
       '',
     ),
   )
-  assert.equal(container.postStartCommand, 'node workshop/save.mjs start')
+  assert.equal(container.postStartCommand.save, 'node workshop/save.mjs start')
   const readWorker = () =>
     JSON.parse(readFileSync(join(home, '.git/workshop-save.json'), 'utf8')).pid
   save('start')
@@ -304,4 +306,81 @@ test('startup worker automatically pushes later edits and reports real status', 
     process.kill(pid)
     await wait(100)
   }
+})
+
+test('exercise 7 preserves originals, verifies exceptions and restores the desktop from Git', (t) => {
+  const { lesson, save, bare, home, fresh, write } = setup(t)
+  const file = (name, cwd = home) => join(cwd, 'my-work/7', name)
+  const read = (name) => readFileSync(file(name), 'utf8')
+  const review = (round) =>
+    execFileSync('python3', ['workshop/activities/7/office.py', round], {
+      cwd: home,
+      stdio: 'pipe',
+    })
+  lesson('start', 7)
+  assert.equal(JSON.parse(lesson('status')).last, '7')
+  assert.equal(readdirSync(file('Inbox')).length, 103)
+  assert(!existsSync(file('next')))
+  const original = read('Inbox/download_001.txt')
+  write('my-work/7/Inbox/private.txt', 'Never publish this')
+  review('First')
+  const first = read('First/Review.csv')
+  assert.equal(first.trim().split('\n').length, 101)
+  assert.equal(readdirSync(file('First/By supplier')).length, 6)
+  assert.equal(read('First/Exceptions.csv').trim().split('\n').length, 16)
+  assert.equal(first.match(/^Duplicate copy,/gm).length, 4)
+  assert.equal(first.match(/^Conflicting copies,/gm).length, 2)
+  assert.match(first, /Already paid,Beacon Travel,INV-4100/)
+  assert.match(first, /Matched,Market Kitchen,INV-4100/)
+  assert.match(read('First/Summary.txt'), /£38,716\.50/)
+  lesson('next', 7)
+  review('Update')
+  assert.equal(read('First/Review.csv'), first)
+  assert.equal(read('Inbox/download_001.txt'), original)
+  assert.match(read('Update/Summary.txt'), /£37,904\.00/)
+  assert.equal(read('Update/Exceptions.csv').trim().split('\n').length, 17)
+  assert.match(read('Update/Review.csv'), /Already paid,Market Kitchen,INV-4100/)
+  write('my-work/7/draft.md', 'Please confirm the amount on this fictional invoice.')
+  assert.match(save(), /Saved to GitHub/)
+  assert.doesNotMatch(
+    bare('ls-tree', '-r', '--name-only', 'HEAD'),
+    /Inbox\/|By supplier\/|Review\.xlsx|\.workshop-local\//,
+  )
+  const copy = fresh()
+  assert.equal(copy('my-work/7/First/Review.csv'), first)
+  assert.equal(copy('my-work/7/draft.md'), read('draft.md'))
+  const cwd = join(dirname(home), 'reopened')
+  execFileSync(process.execPath, ['workshop/practice.mjs', 'start', '7'], { cwd })
+  assert.equal(copy('my-work/7/Inbox/download_001.txt'), original)
+  execFileSync(
+    'python3',
+    [
+      '-c',
+      `
+from openpyxl import load_workbook
+for name, count in [('First',15),('Update',16)]:
+    wb = load_workbook(f'my-work/7/{name}/Review.xlsx')
+    assert wb['Check first'].max_row == count + 2
+    assert wb['All invoices'].max_row == 102
+    assert wb['All invoices']['F3'].data_type == 'n'
+`,
+    ],
+    { cwd },
+  )
+  write('my-work/7/Update/Review.xlsx', 'edited workbook')
+  review('Update')
+  assert.equal(read('Update/Review.xlsx'), 'edited workbook')
+  write('my-work/7/First/Review.csv', 'keep my changes')
+  assert.throws(() => review('First'))
+  assert.equal(read('First/Review.csv'), 'keep my changes')
+  const nested = setup(t)
+  nested.lesson('start', 7)
+  symlinkSync(home, join(nested.home, 'my-work/7/First'))
+  assert.throws(() =>
+    execFileSync('python3', ['workshop/activities/7/office.py', 'First'], {
+      cwd: nested.home,
+      stdio: 'pipe',
+    }),
+  )
+  assert(!existsSync(join(home, 'By supplier')))
 })
