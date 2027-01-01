@@ -74,6 +74,10 @@ until the second one confirms recovery.
    Check that **Organise and check** opens one workbook and creates six
    supplier folders. Include the late update and compare the spreadsheets
    in **Files → Reports**. Reopen exercise 7 in the same Codespace.
+   Try the three presenter prompts in `PRESENT.md`. Check for the sky tour,
+   an editable 3D model and a layered poster with the requested town. Reopen
+   the BLEND and XCF files from Documents. Repeat with another colour and
+   check the earlier artwork and invoice reports stay intact.
 
 Use the equivalent slash commands for Claude Code. Keep the presenter answer
 key outside this repository. Use only invented records. Never bypass workshop

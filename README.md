@@ -71,6 +71,22 @@ For the workshop, stick to public pages and stay signed out. The browser
 profile is temporary. Files you download to **Downloads** stay in this
 Codespace and are excluded from automatic backup. Browsing is optional.
 
+### Take a detour to Saturn
+
+Open **Stellarium**, **Blender** or **GIMP** from the bottom taskbar to
+explore on your own. For a guided demo, keep the desktop open and try these
+requests in Codex one at a time.
+
+1. “Show me the Maidenhead sky tour in Stellarium.” Watch the constellations
+   appear and the view zoom in on Saturn.
+2. “Build a mint-green Saturn in Blender.” Try coral or violet too.
+3. “Use that planet for a stargazing poster in GIMP. Put Maidenhead on it.”
+   Pick another town or edit the text layer yourself.
+
+Blender and GIMP save each new project separately in **Files → Documents**.
+Download any models, PNGs or posters you want to keep. They stay out of
+the exercise backup.
+
 ## Getting help and coming back
 
 - **Stuck?** Say “I'm stuck” and describe what happened. Or type

@@ -35,6 +35,19 @@ Firefox is beside Files if you want to show a public page. Stay signed out.
 Each person uses their own link once within ten minutes.
 For a new link, ask again. Never share yours. Demonstrate with fictional files only.
 
+For an optional live demo, put the Ubuntu tab on the projector and keep
+Codex alongside it. A 4-core or 8-core presenter Codespace gives the graphics
+apps more room. The invoice exercise still works on the smallest machine.
+Try these prompts separately, letting each app finish before moving on.
+
+1. “Run the Stellarium sky tour over Maidenhead.” Watch the constellations
+   and Saturn’s rings. Close Stellarium with **Ctrl+Q** when you finish.
+2. Ask the room to pick coral, mint or violet. “Make a violet Saturn in
+   Blender.” Drag with the middle mouse button to orbit the model.
+3. Get a town from the audience. “Use that planet in a GIMP poster for
+   Reading.” In the Layers panel, double-click the town’s text icon to
+   change it. The poster uses the PNG created with the model.
+
 Before delivery try Guide, then the same exercise on the least capable model
 you expect. Check a private preview and a Lavish annotation in a fresh Codespace.
 The first two exercises suit a short warm-up. Allow longer for customisation,

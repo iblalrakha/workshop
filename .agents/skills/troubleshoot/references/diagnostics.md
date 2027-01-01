@@ -43,6 +43,11 @@ few lines that explain the cause.
   containers may need a rebuild after saving. Ask before rebuilding.
   A copy taken before the desktop was added needs the updated template.
   If blocked, keep the Codespace and offer to check the supplied CSVs in chat.
+- For the optional sky, model and poster demos, keep the private desktop
+  open and check for `stellarium`, `blender`, `gimp` and `librsvg2-common`
+  (toolbar icons). Close unused apps if graphics are slow. The poster needs
+  a completed Blender demo from the same desktop session. Use the launcher
+  in exercise 7’s LESSON.md. Never expose an application control port.
 
 - If "guide didn't work", first distinguish VS Code Codex chat (`$guide`,
   select the skill after typing `$`) from Claude Code (`/guide`), Copilot and

@@ -28,3 +28,8 @@ RUN set -eu; \
 # Each workshop desktop starts with a fresh profile.
 RUN install -d /etc/firefox/policies
 COPY --chmod=0644 firefox-policies.json /etc/firefox/policies/policies.json
+
+# Optional presenter demos in exercise 7. Start the apps only on request.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    stellarium blender gimp librsvg2-common \
+    && rm -rf /var/lib/apt/lists/*

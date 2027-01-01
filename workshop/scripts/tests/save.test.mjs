@@ -341,6 +341,8 @@ test('exercise 7 preserves originals, verifies exceptions and restores the deskt
   assert.equal(original, read('Downloads/Foxglove INV-4106 (1).csv'))
   write('my-work/7/Downloads/private.csv', original)
   write('my-work/7/Desktop/Friday list.txt', 'Keep my notes')
+  write('my-work/7/Documents/Saturn/Saturn.blend', 'My planet')
+  write('my-work/7/Documents/Poster/Saturn.xcf', 'My poster')
   review('First')
   const first = read('First/Review.csv')
   assert.equal(first.trim().split('\n').length, 101)
@@ -362,6 +364,8 @@ test('exercise 7 preserves originals, verifies exceptions and restores the deskt
   review('Update')
   assert.equal(read('First/Review.csv'), first)
   assert.equal(read(invoice), original)
+  assert.equal(read('Documents/Saturn/Saturn.blend'), 'My planet')
+  assert.equal(read('Documents/Poster/Saturn.xcf'), 'My poster')
   assert.match(read('Update/Summary.txt'), /£37,904\.00/)
   assert.equal(read('Update/Exceptions.csv').trim().split('\n').length, 17)
   assert.match(read('Update/Review.csv'), /Already paid,Market Kitchen,INV-4100/)
@@ -378,6 +382,8 @@ test('exercise 7 preserves originals, verifies exceptions and restores the deskt
   execFileSync(process.execPath, ['workshop/practice.mjs', 'start', '7'], { cwd })
   assert.equal(copy('my-work/7/' + invoice), original)
   assert(!existsSync(file('Downloads/private.csv', cwd)))
+  assert(!existsSync(file('Documents/Poster', cwd)))
+  assert(!existsSync(file('Documents/Saturn', cwd)))
   assert.equal(copy('my-work/7/Downloads/Update.csv'), read('next/Update.csv'))
   execFileSync(
     'python3',

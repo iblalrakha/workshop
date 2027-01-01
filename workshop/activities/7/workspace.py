@@ -3,9 +3,11 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from threading import Thread
 
 from gi.repository import Gio, GLib
 
+from demo import serve
 from office import WORK, intake, safe
 
 
@@ -75,18 +77,21 @@ def configure_gnome():
         "shell": {
             "favorite-apps": ["org.gnome.Nautilus.desktop", "firefox.desktop", f"{APP_ID}.desktop",
                               "org.gnumeric.gnumeric.desktop", "org.gnome.TextEditor.desktop",
-                              "org.gnome.Calculator.desktop"],
+                              "org.gnome.Calculator.desktop", "org.stellarium.Stellarium.desktop",
+                              "blender.desktop", "gimp.desktop"],
             "welcome-dialog-last-shown-version": "46",
         },
         "desktop.background": {"picture-uri": "file:///usr/share/backgrounds/warty-final-ubuntu.png"},
         "desktop.interface": {"gtk-theme": "Yaru", "icon-theme": "Yaru", "cursor-theme": "Yaru",
-                              "font-name": "Ubuntu Sans 11", "enable-animations": False},
+                              "font-name": "Ubuntu Sans 11", "enable-animations": False,
+                              "enable-hot-corners": False},
         "desktop.wm.preferences": {"button-layout": ":minimize,maximize,close"},
         "mutter": {"center-new-windows": True},
         "nautilus.icon-view": {"default-zoom-level": "small-plus"},
         "shell.extensions.ding": {"show-trash": False, "start-corner": "top-right"},
         "shell.extensions.dash-to-dock": {
             "dock-position": "BOTTOM", "dock-fixed": True, "extend-height": True,
+            "disable-overview-on-startup": True,
             "show-apps-at-top": True, "dash-max-icon-size": 44,
             "click-action": "focus-minimize-or-previews",
         },
@@ -107,5 +112,6 @@ if __name__ == "__main__":
     shell = subprocess.Popen(["gnome-shell", "--x11", "--mode=ubuntu", "--sm-disable"])
     subprocess.run(["gdbus", "wait", "--session", "--timeout", "15", "com.rastersoft.ding"],
                    check=True)
+    Thread(target=serve, daemon=True).start()
     subprocess.Popen([sys.executable, str(Path(__file__).with_name("handover.py"))])
     sys.exit(shell.wait())

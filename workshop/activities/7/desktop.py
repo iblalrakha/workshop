@@ -1,5 +1,6 @@
 """One loopback gateway per Codespace. Start a private X session only on demand."""
 import asyncio
+import errno
 import fcntl
 import os
 from pathlib import Path
@@ -79,7 +80,16 @@ class Desktop:
                     os.killpg(proc.pid, signal.SIGKILL)
                     proc.wait()
         if self.home:
-            self.home.cleanup()
+            # The document portal can briefly leave a closing FUSE mount at
+            # .run/doc after its session bus exits.
+            for attempt in range(10):
+                try:
+                    self.home.cleanup()
+                    break
+                except OSError as error:
+                    if error.errno not in (errno.EBUSY, errno.ENOTCONN, errno.ECONNABORTED) or attempt == 9:
+                        raise
+                    time.sleep(.1)
         self.x = self.ui = self.home = None
 
     async def connect(self):
