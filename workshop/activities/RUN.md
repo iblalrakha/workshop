@@ -15,6 +15,11 @@ Only “Saved to GitHub” with a link proves backup. Give the link in everyday
 language. If pending, keep this Codespace and offer troubleshoot. The workshop
 handles commits and pushes. Never ask the learner for Git commands.
 
+**Exercise 7 only** uses its own private Linux desktop. Read
+`workshop/activities/7/LESSON.md` and follow it now. The open command
+prepares the files too. Skip steps 1–6 below for this exercise. Never use
+the HTML preview, Lavish or a public link for the desktop.
+
 1. For Codex, when running the commands below use this Codespace, never a cloud handoff.
    Run `node workshop/practice.mjs start N` at the repository root. Read only
    `workshop/activities/N/LESSON.md` and the named files in `my-work/N`.
