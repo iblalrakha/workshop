@@ -9,3 +9,22 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
     nautilus gnome-text-editor gnome-calculator gnumeric \
     python3-aiohttp python3-openpyxl python3-gi gir1.2-adw-1 \
     && rm -rf /var/lib/apt/lists/*
+
+# Ubuntu's firefox package starts Snap. Install Mozilla's native package for
+# the container instead. https://support.mozilla.org/kb/manually-install-firefox-linux
+RUN set -eu; \
+    key=/etc/apt/keyrings/packages.mozilla.org.asc; \
+    tmp="$(mktemp -d)"; \
+    curl --retry 3 -fsSL https://packages.mozilla.org/apt/repo-signing-key.gpg -o "$tmp/key.asc"; \
+    fingerprint="$(gpg --batch --homedir "$tmp" --show-keys --with-colons "$tmp/key.asc" | awk -F: '$1=="fpr" {print $10}')"; \
+    test "$fingerprint" = "35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3"; \
+    install -m 644 "$tmp/key.asc" "$key"; \
+    echo "deb [signed-by=$key] https://packages.mozilla.org/apt mozilla main" > /etc/apt/sources.list.d/mozilla.list; \
+    printf 'Package: firefox\nPin: origin packages.mozilla.org\nPin-Priority: 1000\n' > /etc/apt/preferences.d/mozilla-firefox; \
+    apt-get update; \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends firefox/mozilla; \
+    rm -rf "$tmp" /var/lib/apt/lists/*
+
+# Each workshop desktop starts with a fresh profile.
+RUN install -d /etc/firefox/policies
+COPY --chmod=0644 firefox-policies.json /etc/firefox/policies/policies.json

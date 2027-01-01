@@ -10,9 +10,9 @@
   #notice {padding:24px;max-width:34em;text-align:center;line-height:1.5}
   #notice:not([hidden]) ~ main {visibility:hidden;pointer-events:none}
   #notice:not([hidden]) ~ button {display:none}
-  #full {position:fixed;bottom:0;left:50%;transform:translateX(-50%);border:0;border-radius:10px 10px 0 0;
-         padding:8px 16px;background:#202020ed;color:white;cursor:pointer;font:inherit;font-size:14px;transition:transform .2s}
-  #full.away:not(:hover,:focus-visible) {transform:translate(-50%,calc(100% - 5px))}
+  #full {position:fixed;top:0;right:12%;border:0;border-radius:0 0 10px 10px;
+         padding:6px 14px;background:#303030;color:white;cursor:pointer;font:inherit;font-size:14px;transition:transform .2s}
+  #full.away:not(:hover,:focus-visible) {transform:translateY(calc(5px - 100%))}
 </style>
 <section id="notice" role="status"><h1>Opening Ubuntu…</h1><p>Keep Codex open in the other tab.<br>Use fictional files only.</p></section>
 <main aria-label="Ubuntu desktop"></main>

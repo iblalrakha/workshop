@@ -33,13 +33,14 @@ few lines that explain the cause.
   passwords or make 6080 public. If the link is stale, close the stale tab.
   Check Ports → Private workshop desktop → Private. If the normal browser
   fails, check the Codespace is running and forwarding 6080. Do not use
-  the HTML preview or Lavish. Use the left dock for minimised windows.
+  the HTML preview or Lavish. Use the bottom taskbar for minimised windows.
   The envelope reopens Handover. Find the spreadsheets in Files → Reports.
 - If the desktop service fails, check the end of
   `.workshop-local/desktop/service.log` locally. Do not print invitations.
   Check 6080 for a conflict, and that Xtigervnc, gnome-shell, nautilus,
-  gnumeric and /usr/share/novnc/core/rfb.js are installed. An older container with
-  the new files may need a rebuild after saving. Ask before rebuilding.
+  gnumeric and /usr/share/novnc/core/rfb.js are installed. If Firefox is
+  missing from the taskbar, check for the native `firefox` package. Older
+  containers may need a rebuild after saving. Ask before rebuilding.
   A copy taken before the desktop was added needs the updated template.
   If blocked, keep the Codespace and offer to check the supplied CSVs in chat.
 

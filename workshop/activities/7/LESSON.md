@@ -11,8 +11,8 @@ troubleshooting. Never send a dead link, publish a port or attach Lavish.
 
 1. Let the learner read Jo’s handover. Invite them to open a CSV on the
    Desktop and look in Downloads or Documents. Which file would they leave
-   out of a payment run? They can reopen **Handover** from the envelope in
-   the dock. When they ask you to organise or check things, run
+   out of a payment run? They can reopen **Handover** from the envelope on
+   the bottom taskbar. When they ask you to organise or check things, run
    `/usr/bin/python3 workshop/activities/7/office.py First`. The open desktop
    shows the results and opens the spreadsheet automatically. Its **Organise
    and check** button does the same job. If they used it, read the results

@@ -52,18 +52,24 @@ reply. Leave Codex open in the other tab. You can use the smallest
 Codespace. Use the private link once within ten minutes.
 
 1. Read Jo’s handover. Double-click a CSV on the desktop, then open **Files**
-   in the left dock. Look in **Downloads** and **Documents**. Which files
+   on the bottom taskbar. Look in **Downloads** and **Documents**. Which files
    belong in the payment run? Which are just quotes or plans for the open day?
 2. Ask Codex “Organise the invoices, keep the originals and show me anything
    we might pay twice.” Check a flagged file against **Documents → Accounts**.
 3. Ask “Include the late update. What changed?” Find the new export in
    **Downloads** and compare both spreadsheets in **Files → Reports**.
 
-The envelope in the dock reopens **Handover**. Its **Organise and check**
+The envelope on the taskbar reopens **Handover**. Its **Organise and check**
 button runs the same review. Your private copy saves the CSV reports and
 summaries. The desktop recreates the sample files and workbooks. Download
 any manual spreadsheet edits separately. To return, say **Open my workshop
 desktop** again.
+
+**Firefox** sits beside **Files** on the taskbar and uses the Codespace’s
+internet connection. On first launch, review Firefox’s welcome notice.
+For the workshop, stick to public pages and stay signed out. The browser
+profile is temporary. Files you download to **Downloads** stay in this
+Codespace and are excluded from automatic backup. Browsing is optional.
 
 ## Getting help and coming back
 

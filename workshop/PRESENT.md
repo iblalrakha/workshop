@@ -28,9 +28,10 @@ chat. Read Jo’s handover, then minimise it. Double-click a CSV on the
 desktop and open **Files → Downloads**. Ask the room to spot something they
 would leave alone. Ask Codex to organise the invoices. In the spreadsheet,
 use the **File** column to find an original and check it against **Documents
-→ Accounts**. Click the envelope in the dock to reopen **Handover** and
-show **Supplier folders**. Ask “What changed when the late records arrived?”
-Compare **First** and **Update** in **Files → Reports**.
+→ Accounts**. Click the envelope on the bottom taskbar to reopen **Handover**
+and show **Supplier folders**. Ask “What changed when the late records
+arrived?” Compare **First** and **Update** in **Files → Reports**.
+Firefox is beside Files if you want to show a public page. Stay signed out.
 Each person uses their own link once within ten minutes.
 For a new link, ask again. Never share yours. Demonstrate with fictional files only.
 

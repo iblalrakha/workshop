@@ -30,6 +30,9 @@ def configure_home():
         f"{HOME.as_uri()}/Documents/Accounts Accounts\n")
     (config / "mimeapps.list").write_text("""[Default Applications]
 inode/directory=org.gnome.Nautilus.desktop
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
+text/html=firefox.desktop
 text/plain=org.gnome.TextEditor.desktop
 text/csv=org.gnumeric.gnumeric.desktop
 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=org.gnumeric.gnumeric.desktop
@@ -70,7 +73,7 @@ Categories=Office;
 def configure_gnome():
     settings = {
         "shell": {
-            "favorite-apps": ["org.gnome.Nautilus.desktop", f"{APP_ID}.desktop",
+            "favorite-apps": ["org.gnome.Nautilus.desktop", "firefox.desktop", f"{APP_ID}.desktop",
                               "org.gnumeric.gnumeric.desktop", "org.gnome.TextEditor.desktop",
                               "org.gnome.Calculator.desktop"],
             "welcome-dialog-last-shown-version": "46",
@@ -82,7 +85,11 @@ def configure_gnome():
         "mutter": {"center-new-windows": True},
         "nautilus.icon-view": {"default-zoom-level": "small-plus"},
         "shell.extensions.ding": {"show-trash": False, "start-corner": "top-right"},
-        "shell.extensions.dash-to-dock": {"click-action": "focus-minimize-or-previews"},
+        "shell.extensions.dash-to-dock": {
+            "dock-position": "BOTTOM", "dock-fixed": True, "extend-height": True,
+            "show-apps-at-top": True, "dash-max-icon-size": 44,
+            "click-action": "focus-minimize-or-previews",
+        },
     }
     for schema, preferences in settings.items():
         group = Gio.Settings.new("org.gnome." + schema)
