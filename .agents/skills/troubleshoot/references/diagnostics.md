@@ -26,6 +26,22 @@ few lines that explain the cause.
 
 ## Classroom exercises
 
+- For desktop or invoice problems, use the same Codespace and run
+  `/usr/bin/python3 workshop/activities/7/desktop.py open` for a fresh
+  **Open my desktop** link. Keep the whole fragment. Use the same signed-in
+  GitHub browser as VS Code. Never expose the link to anyone else, ask for
+  passwords or make 6080 public. If the link is stale, close the stale tab.
+  Check Ports → Private workshop desktop → Private. If the normal browser
+  fails, check the Codespace is running and forwarding 6080. Do not use
+  the HTML preview or Lavish. For a minimised window use the bottom bar.
+- If the desktop service fails, check the end of
+  `.workshop-local/desktop/service.log` locally. Do not print invitations.
+  Check 6080 for a conflict, and that Xtigervnc, fluxbox, gnumeric and
+  /usr/share/novnc/core/rfb.js are installed. An older container with
+  the new files may need a rebuild after saving. Ask before rebuilding.
+  A copy taken before the desktop was added needs the updated template.
+  If blocked, keep the Codespace and offer to check the supplied CSVs in chat.
+
 - If "guide didn't work", first distinguish VS Code Codex chat (`$guide`,
   select the skill after typing `$`) from Claude Code (`/guide`), Copilot and
   the terminal. Check the workspace is the workshop root, setup finished,
@@ -34,7 +50,7 @@ few lines that explain the cause.
 - `node workshop/practice.mjs status` reports the last selected number and
   available folders. These exercises do not create a plan. If unclear ask
   which number. For missing kit files run `node workshop/practice.mjs start N`
-  using only a known digit 1–6. It fills gaps without replacing edits.
+  using only a known digit 1–7. It fills gaps without replacing edits.
   Restore the second set with `next N` only if it was already requested.
   Never reset the folder, read other exercises or invent missing memories.
 - A new briefing needs `my-work/1/memory.md` and an explicit remember request.
