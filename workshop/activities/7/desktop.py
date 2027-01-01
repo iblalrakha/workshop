@@ -163,7 +163,8 @@ def invitation():
 
 async def serve():
     from aiohttp import web
-    allowed = {origin(), LOCAL, f"http://localhost:{PORT}"}
+    # GitHub rewrites the browser Origin to https://localhost:<port> for private tunnels.
+    allowed = {origin(), LOCAL, f"http://localhost:{PORT}", f"https://localhost:{PORT}"}
     key = secrets.token_urlsafe(32)
     desktop = Desktop()
 
