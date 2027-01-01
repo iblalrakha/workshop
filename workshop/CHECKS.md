@@ -86,7 +86,7 @@ six HTML paths and their downloads on loopback, then idles out. It never
 hosts a repository directory. Keep port 5173 private. Lavish stays on 4387.
 
 For 7, run `/usr/bin/python3 workshop/activities/7/desktop.py open` inside
-the container. Open its full private link, including the part after the hash.
+the container. Open its full private link, including the one-time invitation path.
 Only this link should open the desktop. A bare port address or a changed
 invitation must show the disconnected message. Refresh the original tab and
 check that the same session returns. No display should run before the first
