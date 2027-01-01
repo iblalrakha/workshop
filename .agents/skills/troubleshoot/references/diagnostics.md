@@ -28,7 +28,7 @@ few lines that explain the cause.
 
 - For desktop or invoice problems, use the same Codespace and run
   `/usr/bin/python3 workshop/activities/7/desktop.py open` for a fresh
-  **Open my desktop** link. Keep the whole fragment. Use the same signed-in
+  **Open my desktop** link. Use the complete new link within ten minutes. Use the same signed-in
   GitHub browser as VS Code. Never expose the link to anyone else, ask for
   passwords or make 6080 public. If the link is stale, close the stale tab.
   Check Ports → Private workshop desktop → Private. If the normal browser
