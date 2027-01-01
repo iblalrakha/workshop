@@ -1,159 +1,117 @@
-"""Native Linux exercise window. Codex and the person at the desktop share files."""
+"""Start Ubuntu's desktop in the disposable home made by desktop.py."""
+import os
+from pathlib import Path
 import subprocess
 import sys
-import tkinter as tk
-from pathlib import Path
+from threading import Thread
 
-from office import INBOX, NOTES, ROUNDS, WORK, intake, rows, safe
+from gi.repository import Gio, GLib
+
+from demo import serve
+from office import WORK, intake, safe
+
 
 HOME = Path.home()
-config = HOME / ".fluxbox"
-config.mkdir(exist_ok=True)
-(config / "init").write_text("""session.configVersion: 13
-session.styleFile: /usr/share/fluxbox/styles/arch
-session.screen0.rootCommand: fbsetroot -solid "#19344b"
-session.screen0.workspaces: 1
-session.screen0.toolbar.widthPercent: 100
-session.screen0.toolbar.tools: iconbar, clock
-session.screen0.toolbar.height: 32
-session.screen0.focusModel: ClickFocus
-session.screen0.toolbar.placement: BottomCenter
-""")
-(config / "menu").write_text("[begin] (Northbank)\n[workspaces] (Windows)\n[end]\n")
-(HOME / ".config").mkdir(exist_ok=True)
-(HOME / ".config/mimeapps.list").write_text("""[Default Applications]
-text/plain=org.xfce.mousepad.desktop
+APP_ID = "org.northbank.Handover"
+
+
+def configure_home():
+    # Keep desktop preferences private while sharing the actual files with Codex.
+    config = HOME / ".config"
+    (config / "gtk-3.0").mkdir(parents=True, exist_ok=True)
+    dirs = {"DESKTOP": "Desktop", "DOWNLOAD": "Downloads", "DOCUMENTS": "Documents"}
+    for folder in dirs.values():
+        (HOME / folder).symlink_to(safe(WORK / folder))
+    (HOME / "Reports").mkdir()
+    if "/" not in intake()[0]["File"]:
+        (HOME / "Inbox").symlink_to(safe(WORK / "Inbox"))
+    (config / "user-dirs.dirs").write_text("".join(
+        f'XDG_{key}_DIR="$HOME/{folder}"\n' for key, folder in dirs.items()))
+    (config / "gtk-3.0/bookmarks").write_text(
+        f"{HOME.as_uri()}/Desktop Desktop\n{HOME.as_uri()}/Reports Reports\n"
+        f"{HOME.as_uri()}/Documents/Accounts Accounts\n")
+    (config / "mimeapps.list").write_text("""[Default Applications]
+inode/directory=org.gnome.Nautilus.desktop
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
+text/html=firefox.desktop
+text/plain=org.gnome.TextEditor.desktop
 text/csv=org.gnumeric.gnumeric.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=org.gnumeric.gnumeric.desktop
 """)
-wm = subprocess.Popen(["fluxbox", "-rc", str(config / "init")])
-ink, teal, muted, canvas = "#132e43", "#006b60", "#506477", "#edf2f4"
-font = "DejaVu Sans"
-root = tk.Tk()
-root.title("Northbank Learning    •    Accounts desk")
-root.geometry("1240x680+18+31")
-root.configure(bg=canvas)
-root.resizable(False, False)
+    apps = HOME / ".local/share/applications"
+    apps.mkdir(parents=True)
+    (apps / f"{APP_ID}.desktop").write_text(f"""[Desktop Entry]
+Type=Application
+Name=Handover
+Icon=mail-app
+Exec="{sys.executable}" "{Path(__file__).with_name('handover.py')}"
+Categories=Office;
+""")
+    # A private VNC session has no display manager or login screen.
+    shell = HOME / ".local/share/gnome-shell"
+    shell.mkdir(exist_ok=True)
+    (shell / "lock-warning-shown").touch()
+
+    # Yaru otherwise uses the same plain document icon for CSVs and notes.
+    for size in ("48x48", "256x256"):
+        icons = HOME / ".local/share/icons/Yaru" / size / "mimetypes"
+        icons.mkdir(parents=True)
+        (icons / "text-csv.png").symlink_to(
+            Path("/usr/share/icons/Yaru") / size / "mimetypes/x-office-spreadsheet.png")
+
+    # Leave some loose papers on the other side of the handover. These are
+    # initial GNOME icon positions only, so people can drag things around.
+    for name, position in (("Friday list.txt", "120,70"), ("To file", "238,232"),
+                           ("Open day rota FINAL.csv", "124,475")):
+        item = Gio.File.new_for_path(str(HOME / "Desktop" / name))
+        try:
+            item.set_attribute_string("metadata::nautilus-icon-position", position,
+                                      Gio.FileQueryInfoFlags.NONE, None)
+        except GLib.Error:
+            pass  # GNOME's normal layout also works without GVfs metadata.
 
 
-def label(x, y, s, size=16, fg=ink, bg=canvas, bold=False, **kwargs):
-    w = tk.Label(root, text=s, fg=fg, bg=bg, anchor="w", justify="left",
-                 font=(font, -size, "bold" if bold else "normal"), **kwargs)
-    w.place(x=x, y=y)
-    return w
+def configure_gnome():
+    settings = {
+        "shell": {
+            "favorite-apps": ["org.gnome.Nautilus.desktop", "firefox.desktop", f"{APP_ID}.desktop",
+                              "org.gnumeric.gnumeric.desktop", "org.gnome.TextEditor.desktop",
+                              "org.gnome.Calculator.desktop", "org.stellarium.Stellarium.desktop",
+                              "blender.desktop", "gimp.desktop"],
+            "welcome-dialog-last-shown-version": "46",
+        },
+        "desktop.background": {"picture-uri": "file:///usr/share/backgrounds/warty-final-ubuntu.png"},
+        "desktop.interface": {"gtk-theme": "Yaru", "icon-theme": "Yaru", "cursor-theme": "Yaru",
+                              "font-name": "Ubuntu Sans 11", "enable-animations": False,
+                              "enable-hot-corners": False},
+        "desktop.wm.preferences": {"button-layout": ":minimize,maximize,close"},
+        "mutter": {"center-new-windows": True},
+        "nautilus.icon-view": {"default-zoom-level": "small-plus"},
+        "shell.extensions.ding": {"show-trash": False, "start-corner": "top-right"},
+        "shell.extensions.dash-to-dock": {
+            "dock-position": "BOTTOM", "dock-fixed": True, "extend-height": True,
+            "disable-overview-on-startup": True,
+            "show-apps-at-top": True, "dash-max-icon-size": 44,
+            "click-action": "focus-minimize-or-previews",
+        },
+    }
+    for schema, preferences in settings.items():
+        group = Gio.Settings.new("org.gnome." + schema)
+        for key, value in preferences.items():
+            group[key] = value
+    Gio.Settings.sync()
 
 
-def button(x, y, title, fn, width=292, primary=False):
-    w = tk.Button(root, text=title, command=fn, cursor="hand2", relief="flat",
-                  fg="white" if primary else ink, bg=teal if primary else "#daebe9",
-                  activeforeground="white", activebackground="#195572",
-                  font=(font, -16, "bold"), bd=0, highlightthickness=0)
-    w.place(x=x, y=y, width=width, height=45)
-    return w
-
-
-def show(source):
-    preview.config(state="normal")
-    preview.delete("1.0", "end")
-    preview.insert("1.0", safe(source).read_text()[:4000])
-    preview.config(state="disabled")
-
-
-def select(_):
-    if listing.curselection():
-        show(sources[listing.curselection()[0]])
-
-
-def launch(cmd, file):
-    proc = subprocess.Popen([cmd, str(safe(file))])
-    children.append(proc)
-
-
-def calculate():
-    action.config(state="disabled")
-    if current == "Update":
-        launch("gnumeric", WORK / "First/Review.xlsx")
-        action.config(state="normal")
-        return
-    phase = "Update" if current else "First"
-    job = ["node", "workshop/practice.mjs", "next", "7"] if current else None
-    pending = [[sys.executable, "workshop/activities/7/office.py", phase]]
-    if job:
-        pending.insert(0, job)
-    status.config(text="Checking the files…")
-
-    def step(proc=None):
-        if proc and proc.poll() is None:
-            root.after(200, step, proc)
-        elif proc and proc.returncode:
-            status.config(text="Keep this tab. Ask Codex for help.")
-            action.config(state="normal")
-        elif pending:
-            root.after(200, step, subprocess.Popen(pending.pop(0), cwd=WORK.parents[1]))
-        else:
-            action.config(state="normal")
-    step()
-
-
-def refresh(initial=False):
-    global current, marker
-    children[:] = [p for p in children if p.poll() is None]
-    stage = next((s for s in reversed(ROUNDS) if safe(WORK / s / "Summary.txt").exists()), None)
-    if stage:
-        report = WORK / stage
-        changed = (stage, (report / "Summary.txt").stat().st_mtime_ns)
-        if changed != marker:
-            current, marker = stage, changed
-            n = len(rows(report / "Exceptions.csv"))
-            listing.selection_clear(0, "end")
-            status.config(text=f"{stage} review    /    {n} files to check")
-            help_text.config(text="Open the spreadsheet. Which files would you hold back? Check one against the originals on the left.")
-            action.config(text="Include the late update" if stage == "First" else "Compare with first report")
-            files.config(text="Browse supplier folders")
-            book.config(state="normal")
-            show(report / "Summary.txt")
-            if not initial:
-                launch("gnumeric", report / "Review.xlsx")
-    root.after(600, refresh)
-
-
-current = marker = None
-children = []
-label(0, 0, "", bg=ink).place(width=1240, height=96)
-label(30, 16, "NORTHBANK    /    LEARNING", 14, "#87e8ce", ink, True)
-label(30, 42, "Are we about to pay twice?", 30, "white", ink, True)
-label(978, 39, "30 SEP 2026    ·    DEMO", 15, "#bed6e6", ink, True)
-label(28, 118, "Inbox", 21, bold=True)
-label(128, 123, "100 invoices + notes", 14, muted)
-label(322, 118, "Document preview", 21, bold=True)
-label(895, 118, "Your task", 21, bold=True)
-sources = [WORK / "first/Handover.txt"] + [INBOX / n for n in NOTES]
-sources += [INBOX / f["File"] for f in intake()]
-listing = tk.Listbox(root, bg="white", fg=ink, selectbackground=teal, font=(font, -16),
-                     selectforeground="white", activestyle="none", bd=0,
-                     highlightthickness=0, exportselection=False)
-listing.place(x=30, y=166, width=249, height=469)
-scroll = tk.Scrollbar(root, command=listing.yview)
-scroll.place(x=279, y=166, width=16, height=469)
-listing.config(yscrollcommand=scroll.set)
-for file in sources:
-    listing.insert("end", "  " + file.name)
-listing.selection_set(0)
-listing.bind("<<ListboxSelect>>", select)
-preview = tk.Text(root, wrap="word", fg=ink, bg="white", font=("DejaVu Sans Mono", -15),
-                  spacing3=5, padx=21, pady=22, bd=0, highlightthickness=0)
-preview.place(x=324, y=166, width=534, height=469)
-show(sources[0])
-status = label(896, 171, "100 invoices    /    6 suppliers", 16, teal, bold=True)
-help_text = label(896, 216, "Ask Codex to organise the files and check for duplicates. Or try the same checks here.", 18, wraplength=297)
-action = button(898, 359, "Organise and check", calculate, primary=True)
-files = button(898, 417, "Browse original files",
-               lambda: launch("pcmanfm", WORK / current / "By supplier" if current else INBOX))
-book = button(898, 475, "Open spreadsheet", lambda: launch("gnumeric", WORK / current / "Review.xlsx"))
-book.config(state="disabled")
-button(898, 533, "View source spreadsheets", lambda: launch("pcmanfm", WORK / "first"))
-label(896, 597, "Fictional data only.\nNo payments or emails are sent.", 14, muted)
-root.protocol("WM_DELETE_WINDOW", root.iconify)
-refresh(initial=True)
-root.update()
-(HOME / "visible").touch()
-root.mainloop()
+if __name__ == "__main__":
+    # The container has no system bus. Keep GNOME's requests on its private bus.
+    os.environ["DBUS_SYSTEM_BUS_ADDRESS"] = os.environ["DBUS_SESSION_BUS_ADDRESS"]
+    configure_home()
+    configure_gnome()
+    subprocess.Popen(["/usr/libexec/gsd-xsettings"])
+    shell = subprocess.Popen(["gnome-shell", "--x11", "--mode=ubuntu", "--sm-disable"])
+    subprocess.run(["gdbus", "wait", "--session", "--timeout", "15", "com.rastersoft.ding"],
+                   check=True)
+    Thread(target=serve, daemon=True).start()
+    subprocess.Popen([sys.executable, str(Path(__file__).with_name("handover.py"))])
+    sys.exit(shell.wait())

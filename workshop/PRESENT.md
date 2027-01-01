@@ -21,15 +21,32 @@ Choose one exercise with `$workshop 1`. Everyone can start at the same number.
 | 4 | What do you keep in a spreadsheet? | A working register and a change requested by pointing at the page | Make it easier to see open actions. |
 | 5 | Can moving one shift change the outcome? | A simulation you can operate without more AI calls | What should we change if the coach is late? |
 | 6 | What would a junior colleague miss? | A new skill tested against three unseen submissions | Make my checklist reusable, then let me challenge it. |
-| 7 | Would you pay both copies? | A private desktop with 100 invoices, six supplier folders and a spreadsheet of exceptions | Organise the files and show me a duplicate. |
+| 7 | Which of these files belongs in Friday’s payment run? | An Ubuntu desktop with 100 invoices mixed in with rotas, quotes and downloads | Keep the originals, organise the invoices and show me a duplicate. |
 
 For **7**, say “Open my workshop desktop” and click the private link in
-chat. Show the handover first. Leave the desktop visible beside Codex and
-ask it to organise the files. The spreadsheet opens on the desktop. Check
-one exception against its original, then ask “What changed when the late
-records arrived?” Close the spreadsheet or click the accounts window in
-the bottom bar to return. Each person uses their own link once within ten minutes.
+chat. Read Jo’s handover, then minimise it. Double-click a CSV on the
+desktop and open **Files → Downloads**. Ask the room to spot something they
+would leave alone. Ask Codex to organise the invoices. In the spreadsheet,
+use the **File** column to find an original and check it against **Documents
+→ Accounts**. Click the envelope on the bottom taskbar to reopen **Handover**
+and show **Supplier folders**. Ask “What changed when the late records
+arrived?” Compare **First** and **Update** in **Files → Reports**.
+Firefox is beside Files if you want to show a public page. Stay signed out.
+Each person uses their own link once within ten minutes.
 For a new link, ask again. Never share yours. Demonstrate with fictional files only.
+
+For an optional live demo, put the Ubuntu tab on the projector and keep
+Codex alongside it. A 4-core or 8-core presenter Codespace gives the graphics
+apps more room. The invoice exercise still works on the smallest machine.
+Try these prompts separately, letting each app finish before moving on.
+
+1. “Run the Stellarium sky tour over Maidenhead.” Watch the constellations
+   and Saturn’s rings. Close Stellarium with **Ctrl+Q** when you finish.
+2. Ask the room to pick coral, mint or violet. “Make a violet Saturn in
+   Blender.” Drag with the middle mouse button to orbit the model.
+3. Get a town from the audience. “Use that planet in a GIMP poster for
+   Reading.” In the Layers panel, double-click the town’s text icon to
+   change it. The poster uses the PNG created with the model.
 
 Before delivery try Guide, then the same exercise on the least capable model
 you expect. Check a private preview and a Lavish annotation in a fresh Codespace.

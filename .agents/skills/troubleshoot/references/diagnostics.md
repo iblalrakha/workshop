@@ -33,14 +33,21 @@ few lines that explain the cause.
   passwords or make 6080 public. If the link is stale, close the stale tab.
   Check Ports → Private workshop desktop → Private. If the normal browser
   fails, check the Codespace is running and forwarding 6080. Do not use
-  the HTML preview or Lavish. For a minimised window use the bottom bar.
+  the HTML preview or Lavish. Use the bottom taskbar for minimised windows.
+  The envelope reopens Handover. Find the spreadsheets in Files → Reports.
 - If the desktop service fails, check the end of
   `.workshop-local/desktop/service.log` locally. Do not print invitations.
-  Check 6080 for a conflict, and that Xtigervnc, fluxbox, gnumeric and
-  /usr/share/novnc/core/rfb.js are installed. An older container with
-  the new files may need a rebuild after saving. Ask before rebuilding.
+  Check 6080 for a conflict, and that Xtigervnc, gnome-shell, nautilus,
+  gnumeric and /usr/share/novnc/core/rfb.js are installed. If Firefox is
+  missing from the taskbar, check for the native `firefox` package. Older
+  containers may need a rebuild after saving. Ask before rebuilding.
   A copy taken before the desktop was added needs the updated template.
   If blocked, keep the Codespace and offer to check the supplied CSVs in chat.
+- For the optional sky, model and poster demos, keep the private desktop
+  open and check for `stellarium`, `blender`, `gimp` and `librsvg2-common`
+  (toolbar icons). Close unused apps if graphics are slow. The poster needs
+  a completed Blender demo from the same desktop session. Use the launcher
+  in exercise 7’s LESSON.md. Never expose an application control port.
 
 - If "guide didn't work", first distinguish VS Code Codex chat (`$guide`,
   select the skill after typing `$`) from Claude Code (`/guide`), Copilot and

@@ -43,7 +43,7 @@ passwords or private correspondence.
 | Intermediate | A working app from a register you choose | `$workshop 4` |
 | Advanced | A queue simulator for testing a staffing decision | `$workshop 5` |
 | Advanced | Your own review skill, tested on new examples | `$workshop 6` |
-| Advanced | A virtual desktop with 100 fictional invoices to organise and check | `$workshop 7` |
+| Advanced | An Ubuntu desktop with 100 fictional invoices scattered among everyday files | `$workshop 7` |
 
 ### Try the virtual desktop
 
@@ -51,15 +51,41 @@ Say **Open my workshop desktop** and click **Open my desktop** in the
 reply. Leave Codex open in the other tab. You can use the smallest
 Codespace. Use the private link once within ten minutes.
 
-1. Read the handover on the desktop. Pick a file to inspect.
-2. Ask Codex “Organise the invoices, check for duplicates and open the
-   spreadsheet.” Watch the desktop, then ask about one flagged file.
-3. Ask “Include the late update. What changed?” Compare both reports.
+1. Read Jo’s handover. Double-click a CSV on the desktop, then open **Files**
+   on the bottom taskbar. Look in **Downloads** and **Documents**. Which files
+   belong in the payment run? Which are just quotes or plans for the open day?
+2. Ask Codex “Organise the invoices, keep the originals and show me anything
+   we might pay twice.” Check a flagged file against **Documents → Accounts**.
+3. Ask “Include the late update. What changed?” Find the new export in
+   **Downloads** and compare both spreadsheets in **Files → Reports**.
 
-You can also use **Organise and check** on the desktop. The report and
-summary save to your private copy. The desktop recreates the spreadsheet
-from the exercise files. Download manual spreadsheet edits separately.
-To return, say **Open my workshop desktop** again.
+The envelope on the taskbar reopens **Handover**. Its **Organise and check**
+button runs the same review. Your private copy saves the CSV reports and
+summaries. The desktop recreates the sample files and workbooks. Download
+any manual spreadsheet edits separately. To return, say **Open my workshop
+desktop** again.
+
+**Firefox** sits beside **Files** on the taskbar and uses the Codespace’s
+internet connection. On first launch, review Firefox’s welcome notice.
+For the workshop, stick to public pages and stay signed out. The browser
+profile is temporary. Files you download to **Downloads** stay in this
+Codespace and are excluded from automatic backup. Browsing is optional.
+
+### Take a detour to Saturn
+
+Open **Stellarium**, **Blender** or **GIMP** from the bottom taskbar to
+explore on your own. For a guided demo, keep the desktop open and try these
+requests in Codex one at a time.
+
+1. “Show me the Maidenhead sky tour in Stellarium.” Watch the constellations
+   appear and the view zoom in on Saturn.
+2. “Build a mint-green Saturn in Blender.” Try coral or violet too.
+3. “Use that planet for a stargazing poster in GIMP. Put Maidenhead on it.”
+   Pick another town or edit the text layer yourself.
+
+Blender and GIMP save each new project separately in **Files → Documents**.
+Download any models, PNGs or posters you want to keep. They stay out of
+the exercise backup.
 
 ## Getting help and coming back
 

@@ -66,9 +66,18 @@ until the second one confirms recovery.
    Check a new private link, then ask Guide to show the tour again. Check
    any existing longer project plan and changed working pages remain intact.
 7. Say “Open my workshop desktop”. Open the private link and check that
-   you immediately see the handover without a password prompt. Try
-   organising the invoices, reopen the supplier folders, include the update,
-   and compare the spreadsheets. Reopen exercise 7 in the same Codespace.
+   you see Ubuntu’s bottom taskbar, desktop icons and Jo’s handover without
+   a password prompt. Launch Firefox from the taskbar and open
+   [Example Domain](https://example.org/) without signing in. Close Firefox.
+   Close Handover and reopen it from the envelope. Open a CSV and
+   an XLSX in Gnumeric, a note in Text Editor and Downloads in Files.
+   Check that **Organise and check** opens one workbook and creates six
+   supplier folders. Include the late update and compare the spreadsheets
+   in **Files → Reports**. Reopen exercise 7 in the same Codespace.
+   Try the three presenter prompts in `PRESENT.md`. Check for the sky tour,
+   an editable 3D model and a layered poster with the requested town. Reopen
+   the BLEND and XCF files from Documents. Repeat with another colour and
+   check the earlier artwork and invoice reports stay intact.
 
 Use the equivalent slash commands for Claude Code. Keep the presenter answer
 key outside this repository. Use only invented records. Never bypass workshop
@@ -90,7 +99,10 @@ the container. Open its full private link, including the one-time invitation pat
 Only this link should open the desktop. A bare port address or a changed
 invitation must show the disconnected message. Refresh the original tab and
 check that the same session returns. No display should run before the first
-connection. Keep 6080 private and never paste an invitation into an issue.
+connection. Resize the tab, try full screen, and check that the taskbar and
+window controls remain reachable. Try a review from chat with Handover
+closed. Its spreadsheet should still open. Keep 6080 private and never
+paste an invitation into an issue.
 
 The optional Time MCP and CodeGraph setup can be requested explicitly with
 `bash .devcontainer/optional-extras.sh`. No exercise depends on it.
