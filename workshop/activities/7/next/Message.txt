@@ -1,0 +1,4 @@
+From Jo   |   Just in
+A colleague found the missing order and two more payments.
+Please use Update.csv to revise the report and show exactly what changed.
+Keep the first spreadsheet for comparison.
