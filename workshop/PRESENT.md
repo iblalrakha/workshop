@@ -3,7 +3,9 @@
 Send the room [this copy link](https://github.com/iblalrakha/workshop/generate).
 Pause until everyone sees **their own username** and **Private** on GitHub.
 Open **Code → Codespaces → Create codespace** on each person's copy. Wait for
-VS Code, open Codex and sign in with ChatGPT. Nobody needs the terminal.
+VS Code. Allow a few minutes on the first launch. If VS Code asks about trust,
+check it is their own copy of this workshop before choosing **Trust Folder &
+Continue**. Open Codex and sign in with ChatGPT. Nobody needs the terminal.
 
 In Codex type `$guide` and select the skill. In Claude Code use `/guide`.
 "What's this repo about? What are the different scenarios?" gives the same
@@ -26,8 +28,8 @@ chat. Show the handover first. Leave the desktop visible beside Codex and
 ask it to organise the files. The spreadsheet opens on the desktop. Check
 one exception against its original, then ask “What changed when the late
 records arrived?” Close the spreadsheet or click the accounts window in
-the bottom bar to return. Each person uses their own link. Never share
-yours. Demonstrate with fictional files only.
+the bottom bar to return. Each person uses their own link once within ten minutes.
+For a new link, ask again. Never share yours. Demonstrate with fictional files only.
 
 Before delivery try Guide, then the same exercise on the least capable model
 you expect. Check a private preview and a Lavish annotation in a fresh Codespace.
