@@ -88,18 +88,23 @@ class Desktop:
                 self.close()
                 self.home = tempfile.TemporaryDirectory(prefix="northbank-")
                 home = Path(self.home.name)
-                self.socket = str(home / "vnc")
+                runtime = home / ".run"
+                runtime.mkdir(mode=0o700)
+                self.socket = str(runtime / "vnc")
                 # No GitHub, agent or shell credentials in the desktop environment.
                 env = dict(PATH=os.environ["PATH"], HOME=str(home), DISPLAY=DISPLAY,
                            XAUTHORITY=str(home / ".Xauthority"), LANG="C.UTF-8",
-                           XDG_RUNTIME_DIR=str(home), PYTHONDONTWRITEBYTECODE="1")
+                           XDG_RUNTIME_DIR=str(runtime), PYTHONDONTWRITEBYTECODE="1",
+                           XDG_SESSION_TYPE="x11", XDG_CURRENT_DESKTOP="ubuntu:GNOME",
+                           GNOME_SHELL_SESSION_MODE="ubuntu", LIBGL_ALWAYS_SOFTWARE="1",
+                           GSK_RENDERER="cairo")
                 subprocess.run(["xauth", "-q"], input=f"add {DISPLAY} . {secrets.token_hex(16)}\n",
                                text=True, env=env, check=True)
                 self.x = subprocess.Popen([
                     "Xtigervnc", DISPLAY, "-geometry", "1280x768", "-depth", "24",
                     "-auth", env["XAUTHORITY"], "-nolisten", "tcp", "-localhost",
                     "-rfbport", "-1", "-rfbunixpath", self.socket, "-SecurityTypes", "None",
-                    "-AcceptCutText=0", "-SendCutText=0", "-AcceptSetDesktopSize=0",
+                    "-AcceptCutText=0", "-SendCutText=0", "-AcceptSetDesktopSize=1",
                     "-MaxDisconnectionTime", "600", "-desktop", "Northbank Learning",
                 ], env=env, start_new_session=True)
                 try:
@@ -112,13 +117,13 @@ class Desktop:
                     self.ui = subprocess.Popen(
                         ["dbus-run-session", "--", sys.executable, str(HERE / "workspace.py")],
                         cwd=ROOT / "my-work/7", env=env, start_new_session=True)
-                    for _ in range(200):
+                    for _ in range(400):
                         if self.ui.poll() is not None:
                             break
-                        if (home / "visible").exists():
+                        if (runtime / "visible").exists():
                             return await asyncio.open_unix_connection(self.socket)
                         await asyncio.sleep(.05)
-                    raise RuntimeError("The desktop could not open the inbox.")
+                    raise RuntimeError("The desktop could not open the handover.")
                 except BaseException:
                     self.close()
                     raise
@@ -197,7 +202,7 @@ async def serve():
             if not secrets.compare_digest(token.encode(), key.encode()):
                 print("Invalid desktop invitation.", flush=True)
                 return ws
-            if not (ROOT / "my-work/7/Inbox").is_dir():
+            if not (ROOT / "my-work/7/Desktop").is_dir():
                 return ws
             print("Opening the workshop desktop.", flush=True)
             await bridge(ws, *await desktop.connect())
@@ -244,7 +249,8 @@ if __name__ == "__main__":
         except (SystemExit, OSError):
             print("Desktop not ready. Exercises 1 to 6 are still available.")
     elif mode == "open":
-        needed = ["Xtigervnc", "fluxbox", "xauth", "dbus-run-session", "gnumeric", "pcmanfm"]
+        needed = ["Xtigervnc", "xauth", "dbus-run-session", "gnome-shell", "nautilus",
+                  "gnumeric", "gnome-text-editor", "/usr/libexec/gsd-xsettings"]
         if not all(shutil.which(tool) for tool in needed):
             raise SystemExit("Desktop packages are missing. Ask Troubleshoot about this Codespace.")
         subprocess.run(["node", "workshop/practice.mjs", "start", "7"], cwd=ROOT,

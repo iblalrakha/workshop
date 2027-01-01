@@ -319,24 +319,49 @@ test('exercise 7 preserves originals, verifies exceptions and restores the deskt
     })
   lesson('start', 7)
   assert.equal(JSON.parse(lesson('status')).last, '7')
-  assert.equal(readdirSync(file('Inbox')).length, 103)
+  const paths = read('first/Intake.csv')
+    .trim()
+    .split('\n')
+    .slice(1)
+    .map((row) => row.split(',')[0])
+  assert.equal(new Set(paths).size, 100)
+  assert(paths.every((name) => existsSync(file(name))))
+  for (const folder of ['Desktop', 'Documents', 'Downloads'])
+    assert(paths.some((name) => name.startsWith(folder + '/')))
+  assert.equal(read('Documents/Accounts/Orders.csv'), read('first/Orders.csv'))
+  assert.equal(read('Documents/Accounts/Payments.csv'), read('first/Payments.csv'))
+  assert.notEqual(
+    read('Desktop/Open day rota FINAL.csv'),
+    read('Downloads/Open day rota FINAL (2).csv'),
+  )
   assert(!existsSync(file('next')))
-  const original = read('Inbox/download_001.txt')
-  write('my-work/7/Inbox/private.txt', 'Never publish this')
+  assert(!existsSync(file('Downloads/Update.csv')))
+  const invoice = 'Desktop/Foxglove INV-4106.csv'
+  const original = read(invoice)
+  assert.equal(original, read('Downloads/Foxglove INV-4106 (1).csv'))
+  write('my-work/7/Downloads/private.csv', original)
+  write('my-work/7/Desktop/Friday list.txt', 'Keep my notes')
   review('First')
   const first = read('First/Review.csv')
   assert.equal(first.trim().split('\n').length, 101)
   assert.equal(readdirSync(file('First/By supplier')).length, 6)
+  for (const name of paths) assert(first.includes(',' + name + ','))
+  assert.doesNotMatch(first, /private|rota|estimate/)
   assert.equal(read('First/Exceptions.csv').trim().split('\n').length, 16)
   assert.equal(first.match(/^Duplicate copy,/gm).length, 4)
   assert.equal(first.match(/^Conflicting copies,/gm).length, 2)
   assert.match(first, /Already paid,Beacon Travel,INV-4100/)
   assert.match(first, /Matched,Market Kitchen,INV-4100/)
   assert.match(read('First/Summary.txt'), /£38,716\.50/)
+  // Losing a generated workbook must not invalidate the organised copy.
+  rmSync(file('Desktop/Maple Rooms 4100.xlsx'))
   lesson('next', 7)
+  assert(existsSync(file('Desktop/Maple Rooms 4100.xlsx')))
+  assert.equal(read('Downloads/Update.csv'), read('next/Update.csv'))
+  assert.equal(read('Desktop/Friday list.txt'), 'Keep my notes')
   review('Update')
   assert.equal(read('First/Review.csv'), first)
-  assert.equal(read('Inbox/download_001.txt'), original)
+  assert.equal(read(invoice), original)
   assert.match(read('Update/Summary.txt'), /£37,904\.00/)
   assert.equal(read('Update/Exceptions.csv').trim().split('\n').length, 17)
   assert.match(read('Update/Review.csv'), /Already paid,Market Kitchen,INV-4100/)
@@ -344,20 +369,24 @@ test('exercise 7 preserves originals, verifies exceptions and restores the deskt
   assert.match(save(), /Saved to GitHub/)
   assert.doesNotMatch(
     bare('ls-tree', '-r', '--name-only', 'HEAD'),
-    /Inbox\/|By supplier\/|Review\.xlsx|\.workshop-local\//,
+    /my-work\/7\/(Inbox|Desktop|Documents|Downloads)\/|By supplier\/|Review\.xlsx|\.workshop-local\//,
   )
   const copy = fresh()
   assert.equal(copy('my-work/7/First/Review.csv'), first)
   assert.equal(copy('my-work/7/draft.md'), read('draft.md'))
   const cwd = join(dirname(home), 'reopened')
   execFileSync(process.execPath, ['workshop/practice.mjs', 'start', '7'], { cwd })
-  assert.equal(copy('my-work/7/Inbox/download_001.txt'), original)
+  assert.equal(copy('my-work/7/' + invoice), original)
+  assert(!existsSync(file('Downloads/private.csv', cwd)))
+  assert.equal(copy('my-work/7/Downloads/Update.csv'), read('next/Update.csv'))
   execFileSync(
     'python3',
     [
       '-c',
       `
 from openpyxl import load_workbook
+invoice = load_workbook('my-work/7/Desktop/Maple Rooms 4100.xlsx')
+assert invoice.active['B7'].value == 243
 for name, count in [('First',15),('Update',16)]:
     wb = load_workbook(f'my-work/7/{name}/Review.xlsx')
     assert wb['Check first'].max_row == count + 2
@@ -383,4 +412,23 @@ for name, count in [('First',15),('Update',16)]:
     }),
   )
   assert(!existsSync(join(home, 'By supplier')))
+})
+
+test('exercise 7 reads the visible originals, preserves edits and rejects linked inputs', (t) => {
+  const { lesson, home, write } = setup(t)
+  lesson('start', 7)
+  const path = 'my-work/7/Downloads/Fern Supplies_4112.csv'
+  const read = (name) => readFileSync(join(home, name), 'utf8')
+  const edited = read(path).replace('227.00', '227.01')
+  write(path, edited)
+  lesson('start', 7)
+  assert.equal(read(path), edited)
+  const review = () =>
+    execFileSync('python3', ['workshop/activities/7/office.py', 'First'], { cwd: home, stdio: 'pipe' })
+  review()
+  assert.match(read('my-work/7/First/Review.csv'), /Amount differs,Fern Supplies,INV-4112,.*227\.01/)
+  rmSync(join(home, path))
+  symlinkSync(join(home, 'my-work/7/first/Intake.csv'), join(home, path))
+  assert.throws(() => lesson('start', 7))
+  assert.throws(review)
 })

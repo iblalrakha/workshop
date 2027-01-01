@@ -43,7 +43,7 @@ passwords or private correspondence.
 | Intermediate | A working app from a register you choose | `$workshop 4` |
 | Advanced | A queue simulator for testing a staffing decision | `$workshop 5` |
 | Advanced | Your own review skill, tested on new examples | `$workshop 6` |
-| Advanced | A virtual desktop with 100 fictional invoices to organise and check | `$workshop 7` |
+| Advanced | An Ubuntu desktop with 100 fictional invoices scattered among everyday files | `$workshop 7` |
 
 ### Try the virtual desktop
 
@@ -51,15 +51,19 @@ Say **Open my workshop desktop** and click **Open my desktop** in the
 reply. Leave Codex open in the other tab. You can use the smallest
 Codespace. Use the private link once within ten minutes.
 
-1. Read the handover on the desktop. Pick a file to inspect.
-2. Ask Codex “Organise the invoices, check for duplicates and open the
-   spreadsheet.” Watch the desktop, then ask about one flagged file.
-3. Ask “Include the late update. What changed?” Compare both reports.
+1. Read Jo’s handover. Double-click a CSV on the desktop, then open **Files**
+   in the left dock. Look in **Downloads** and **Documents**. Which files
+   belong in the payment run? Which are just quotes or plans for the open day?
+2. Ask Codex “Organise the invoices, keep the originals and show me anything
+   we might pay twice.” Check a flagged file against **Documents → Accounts**.
+3. Ask “Include the late update. What changed?” Find the new export in
+   **Downloads** and compare both spreadsheets in **Files → Reports**.
 
-You can also use **Organise and check** on the desktop. The report and
-summary save to your private copy. The desktop recreates the spreadsheet
-from the exercise files. Download manual spreadsheet edits separately.
-To return, say **Open my workshop desktop** again.
+The envelope in the dock reopens **Handover**. Its **Organise and check**
+button runs the same review. Your private copy saves the CSV reports and
+summaries. The desktop recreates the sample files and workbooks. Download
+any manual spreadsheet edits separately. To return, say **Open my workshop
+desktop** again.
 
 ## Getting help and coming back
 

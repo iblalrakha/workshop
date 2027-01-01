@@ -1,4 +1,4 @@
-From Jo   |   Just in
-A colleague found the missing order and two more payments.
-Please use Update.csv to revise the report and show exactly what changed.
-Keep the first spreadsheet for comparison.
+Jo · One more export
+I found the missing order and two payments in the bank export.
+Update.csv is in Downloads. Can you check which invoices change status?
+Keep the first spreadsheet so we can compare them.

@@ -21,14 +21,17 @@ Choose one exercise with `$workshop 1`. Everyone can start at the same number.
 | 4 | What do you keep in a spreadsheet? | A working register and a change requested by pointing at the page | Make it easier to see open actions. |
 | 5 | Can moving one shift change the outcome? | A simulation you can operate without more AI calls | What should we change if the coach is late? |
 | 6 | What would a junior colleague miss? | A new skill tested against three unseen submissions | Make my checklist reusable, then let me challenge it. |
-| 7 | Would you pay both copies? | A private desktop with 100 invoices, six supplier folders and a spreadsheet of exceptions | Organise the files and show me a duplicate. |
+| 7 | Which of these files belongs in Friday’s payment run? | An Ubuntu desktop with 100 invoices mixed in with rotas, quotes and downloads | Keep the originals, organise the invoices and show me a duplicate. |
 
 For **7**, say “Open my workshop desktop” and click the private link in
-chat. Show the handover first. Leave the desktop visible beside Codex and
-ask it to organise the files. The spreadsheet opens on the desktop. Check
-one exception against its original, then ask “What changed when the late
-records arrived?” Close the spreadsheet or click the accounts window in
-the bottom bar to return. Each person uses their own link once within ten minutes.
+chat. Read Jo’s handover, then minimise it. Double-click a CSV on the
+desktop and open **Files → Downloads**. Ask the room to spot something they
+would leave alone. Ask Codex to organise the invoices. In the spreadsheet,
+use the **File** column to find an original and check it against **Documents
+→ Accounts**. Click the envelope in the dock to reopen **Handover** and
+show **Supplier folders**. Ask “What changed when the late records arrived?”
+Compare **First** and **Update** in **Files → Reports**.
+Each person uses their own link once within ten minutes.
 For a new link, ask again. Never share yours. Demonstrate with fictional files only.
 
 Before delivery try Guide, then the same exercise on the least capable model
