@@ -12,14 +12,14 @@ Use the attendee's request after the command or their selection in this chat.
 Use only the current provider's notation in replies (Codex `$workshop`,
 Claude `/workshop`). One simple next action. Keep paths and logs internal.
 
-1. Read `workshop/TOUR.md`. With no request, introduce the six choices by
+1. Read `workshop/TOUR.md`. With no request, introduce the seven choices by
    number and level and ask for a number or their own idea. "Surprise me"
    or "you choose" selects 1. A reply like "3" in this chat is enough.
-2. For a number 1–6 or a clear scenario title, follow
+2. For a number 1–7 or a clear scenario title, follow
    `workshop/activities/RUN.md` now. Holiday, briefing and the short Second
-   Brain experience mean 1. "Resume" uses `node workshop/practice.mjs status`.
+   Brain experience mean 1. Virtual desktop, messy inbox and invoices mean 7. "Resume" uses `node workshop/practice.mjs status`.
    For an ambiguous selection ask one question. Never pass free text to a shell.
-   The six work independently even with a project in progress. No planning
+   The seven work independently even with a project in progress. No planning
    interview, build or new session is required. The Codespace saves recognised
    files automatically. Follow the saving check in RUN.md.
 3. For their own idea, or an original starter, read `workshop/PROJECT.md`
