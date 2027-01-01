@@ -13,6 +13,8 @@ and leave with something you can reuse. No coding experience needed.
 2. Check the name at the top starts with **your GitHub username**.
    On that page choose **Code → Codespaces → Create codespace on main**.
    Wait for setup to finish. A Codespace is your own workspace in the browser.
+   If asked, check you opened your own workshop copy before choosing
+   **Trust Folder & Continue**.
 3. In the left sidebar of VS Code open **Codex** and sign in with ChatGPT.
    If you cannot see it, look under **…**. Stay in this workspace.
 4. Paste this into the **Codex chat**. You can leave the terminal alone.
@@ -41,6 +43,23 @@ passwords or private correspondence.
 | Intermediate | A working app from a register you choose | `$workshop 4` |
 | Advanced | A queue simulator for testing a staffing decision | `$workshop 5` |
 | Advanced | Your own review skill, tested on new examples | `$workshop 6` |
+| Advanced | A virtual desktop with 100 fictional invoices to organise and check | `$workshop 7` |
+
+### Try the virtual desktop
+
+Say **Open my workshop desktop** and click **Open my desktop** in the
+reply. Leave Codex open in the other tab. You can use the smallest
+Codespace. Use the private link once within ten minutes.
+
+1. Read the handover on the desktop. Pick a file to inspect.
+2. Ask Codex “Organise the invoices, check for duplicates and open the
+   spreadsheet.” Watch the desktop, then ask about one flagged file.
+3. Ask “Include the late update. What changed?” Compare both reports.
+
+You can also use **Organise and check** on the desktop. The report and
+summary save to your private copy. The desktop recreates the spreadsheet
+from the exercise files. Download manual spreadsheet edits separately.
+To return, say **Open my workshop desktop** again.
 
 ## Getting help and coming back
 

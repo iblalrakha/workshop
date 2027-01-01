@@ -1,6 +1,6 @@
 ---
 name: guide
-description: Introduce this workshop, tour all six scenarios, explain one option without starting it, or guide a participant to their next step. Read only.
+description: Introduce this workshop, tour all seven scenarios, explain one option without starting it, or guide a participant to their next step. Read only.
 argument-hint: "[optional question]"
 ---
 
@@ -22,7 +22,7 @@ Codex slash command. Stay read-only throughout. Show no paths or logs.
   "examples" or a presenter introduction, read `workshop/TOUR.md` first.
   This takes priority even with an active or finished project. Introduce
   the purpose, fictional data and chat plus private browser experience.
-  Show **all six numbered choices** grouped by level with one concrete
+  Show **all seven numbered choices** grouped by level with one concrete
   outcome each. Mention the holiday to Second Brain link, then own ideas
   and the two original builds as optional extras. Recommend 1 with the
   exact command. Offer "tell me about 1" to explore without starting.
@@ -36,7 +36,7 @@ Codex slash command. Stay read-only throughout. Show no paths or logs.
 - For a number, a name, or "next" during a tour, use the matching row of
   `workshop/PRESENT.md`. Give the hook, what they'll do, one example
   question and the matching workshop command. Advance one at a time,
-  ending after 6. Never start the exercise from Guide.
+  ending after 7. Never start the exercise from Guide.
 - For "where did I get to?" or "what next?", check `node workshop/practice.mjs status` and whether
   `workshop/PLAN.md` exists. For a numbered exercise use its LESSON.md
   and file presence only. Suggest the next incomplete action in plain

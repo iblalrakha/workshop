@@ -1,4 +1,4 @@
 interface:
   display_name: "Workshop Guide"
-  short_description: "Tour six experiences or find your next step"
-  default_prompt: "Use $guide to introduce this workshop and show the six scenarios."
+  short_description: "Tour seven experiences or find your next step"
+  default_prompt: "Use $guide to introduce this workshop and show the seven scenarios."

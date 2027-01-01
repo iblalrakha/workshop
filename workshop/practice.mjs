@@ -9,6 +9,7 @@ import {
   lstatSync,
   constants,
 } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { join, dirname } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -67,7 +68,7 @@ async function run() {
   check(current)
   if (command === 'status') {
     const last = existsSync(current) ? read(current).trim() : ''
-    if (!/^[1-6]$/.test(last)) return console.log('No numbered exercise selected.')
+    if (!/^[1-7]$/.test(last)) return console.log('No numbered exercise selected.')
     const dir = join(home, last)
     check(dir)
     return console.log(
@@ -76,10 +77,14 @@ async function run() {
         first: existsSync(join(dir, 'first')),
         next: existsSync(join(dir, 'next')),
         preview: existsSync(join(dir, 'index.html')),
+        ...(last === '7' && {
+          reviewed: existsSync(join(dir, 'First', 'Summary.txt')),
+          updated: existsSync(join(dir, 'Update', 'Summary.txt')),
+        }),
       }),
     )
   }
-  if (!/^[1-6]$/.test(number ?? '')) throw Error('Choose an exercise from 1 to 6.')
+  if (!/^[1-7]$/.test(number ?? '')) throw Error('Choose an exercise from 1 to 7.')
   const kit = join(kits, number),
     dir = join(home, number)
   check(dir)
@@ -92,7 +97,8 @@ async function run() {
     folder(join(dir, phase))
     for (const file of readdirSync(join(kit, phase)))
       seed(join(kit, phase, file), join(dir, phase, file))
-    if (number === '4' || number === '5') application(kit, dir, number)
+    if (number === '7') execFileSync('python3', [join(kit, 'office.py'), 'prepare'])
+    else if (number === '4' || number === '5') application(kit, dir, number)
     else for (const file of ['style.css', 'report.mjs']) seed(join(kits, file), join(dir, file))
     for (const file of ['memory.md', 'friday.mjs', 'rules.md', 'take-home.md', 'template.csv']) {
       if (existsSync(join(kit, file))) seed(join(kit, file), join(dir, file))
@@ -104,7 +110,8 @@ async function run() {
   }
   if (!existsSync(dir)) throw Error('Start exercise ' + number + ' first.')
   if (command === 'render' && ['1', '2', '6'].includes(number)) {
-    for (const file of ['results.json', 'index.html', 'report.mjs', 'style.css']) check(join(dir, file))
+    for (const file of ['results.json', 'index.html', 'report.mjs', 'style.css'])
+      check(join(dir, file))
     const { report } = await import(pathToFileURL(join(dir, 'report.mjs')))
     report(JSON.parse(read(join(dir, 'results.json'))))
     return console.log(`Rendered my-work/${number}/index.html`)
@@ -128,7 +135,9 @@ async function run() {
       folder(dirname(target))
       seed(source, target)
     }
-    return console.log('Created or checked my-review for both providers. Open a fresh chat to test it.')
+    return console.log(
+      'Created or checked my-review for both providers. Open a fresh chat to test it.',
+    )
   }
   throw Error('Choose tour, status, start N, next N, render N or teach 6.')
 }

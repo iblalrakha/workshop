@@ -1,0 +1,11 @@
+From Jo, Northbank Learning   |   30 September 2026
+Subject   Are we about to pay twice?
+
+The inbox contains 100 invoice files from six suppliers and some unrelated notes.
+Can you organise the files and prepare a spreadsheet before our meeting?
+Please keep the originals. Check against Orders.csv and Payments.csv.
+
+Several suppliers use the same invoice numbers. Check supplier AND invoice.
+Count an exact copy only once. If two versions disagree, hold both for review.
+Separate payments already made and flag orders with missing or different totals.
+Show me one example I can check. No payments or messages are to be sent.

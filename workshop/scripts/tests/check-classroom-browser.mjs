@@ -192,8 +192,10 @@ try {
   assert.equal(stateFile(4), stored)
   assert.doesNotMatch(await (await fetch(origin + '/4/download')).text(), /BrowserOnly|Taylor/)
   await page.click('#save')
-  writeFileSync(file, 'Learner,Course,Due,Status\nTaylor,Maths,2026-02-30,Open')
-  await picker.uploadFile(file)
+  // The second download may still be writing training.csv. Keep the invalid fixture separate.
+  const invalid = join(cwd, 'invalid-date.csv')
+  writeFileSync(invalid, 'Learner,Course,Due,Status\nTaylor,Maths,2026-02-30,Open')
+  await picker.uploadFile(invalid)
   await page.waitForSelector('#error:not(:empty)')
   assert.match(await text('#count'), /5 of 5/)
   console.log('ok: 14 samples, search, status, add, CSV round trip and invalid input')

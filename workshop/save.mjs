@@ -58,7 +58,7 @@ const pause = (reason) => {
 function exercise(path) {
   if (path === 'my-work/.last' || /^\.(agents|claude)\/skills\/my-review\/SKILL\.md$/.test(path))
     return true
-  const pair = /^my-work\/([1-6])\/(.+)$/.exec(path)
+  const pair = /^my-work\/([1-7])\/(.+)$/.exec(path)
   if (!pair) return false
   const [, n, name] = pair
   if (
@@ -66,6 +66,12 @@ function exercise(path) {
     existsSync(join(root, 'workshop/activities', n, name))
   )
     return true
+  // The 100 files, supplier folders and workbook regenerate from the supplied pack.
+  if (n === '7')
+    return (
+      /^(First|Update)\/(Review\.csv|Exceptions\.csv|Summary\.txt)$/.test(name) ||
+      name === 'draft.md'
+    )
   if (/^(index\.html|take-home\.md)$/.test(name)) return true
   if ('1236'.includes(n) && /^(report\.mjs|style\.css|results\.json)$/.test(name)) return true
   if (n === '1') return name === 'memory.md'
