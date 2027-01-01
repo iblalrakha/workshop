@@ -19,6 +19,7 @@ PORT = 6080
 LOCAL = f"http://127.0.0.1:{PORT}"
 CLIENT = Path(os.environ.get("NOVNC_ROOT", "/usr/share/novnc"))
 READY = RUNTIME / "ready"
+TICKET = RUNTIME / "ticket"
 DISPLAY = ":71"
 
 
@@ -149,11 +150,30 @@ async def bridge(ws, reader, writer):
         await ws.close()
 
 
+def invitation():
+    # Private port sign-in can discard a fragment. Send a short-lived, single-use
+    # ticket through that redirect, never the key for the desktop itself.
+    start()
+    ticket = secrets.token_hex(24)
+    with tempfile.NamedTemporaryFile(mode="w", dir=RUNTIME, delete=False) as f:
+        f.write(ticket)
+    os.replace(f.name, TICKET)
+    return origin() + "/open/" + ticket
+
+
 async def serve():
     from aiohttp import web
     allowed = {origin(), LOCAL, f"http://localhost:{PORT}"}
     key = secrets.token_urlsafe(32)
     desktop = Desktop()
+
+    async def enter(request):
+        if not TICKET.is_symlink() and TICKET.is_file() and time.time() - TICKET.stat().st_mtime < 600:
+            if secrets.compare_digest(request.match_info["ticket"].encode(), TICKET.read_bytes()):
+                TICKET.unlink()
+                raise web.HTTPFound("/#" + key, headers={
+                    "Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
+        raise web.HTTPFound("/")
 
     async def page(request):
         return web.FileResponse(HERE / "desktop.html", headers={
@@ -166,16 +186,19 @@ async def serve():
 
     async def socket(request):
         if request.headers.get("Origin") not in allowed:
+            print("Rejected a non-workshop origin.", flush=True)
             raise web.HTTPForbidden()
         ws = web.WebSocketResponse(heartbeat=25, compress=False, max_msg_size=65536)
         await ws.prepare(request)
         try:
-            # The invitation is a fragment, never in HTTP paths, referrers or access logs.
+            # The session key stays out of HTTP paths, referrers and access logs.
             token = await ws.receive_str(timeout=8)
             if not secrets.compare_digest(token.encode(), key.encode()):
+                print("Invalid desktop invitation.", flush=True)
                 return ws
             if not (ROOT / "my-work/7/Inbox").is_dir():
                 return ws
+            print("Opening the workshop desktop.", flush=True)
             await bridge(ws, *await desktop.connect())
         finally:
             await ws.close()
@@ -184,6 +207,7 @@ async def serve():
     if not (CLIENT / "core/rfb.js").is_file():
         raise RuntimeError("Desktop packages missing. Rebuild the workshop container.")
     app = web.Application()
+    app.router.add_get("/open/{ticket}", enter, allow_head=False)
     app.router.add_get("/", page)
     app.router.add_get("/screen", socket)
     for path in ("core", "vendor"):
@@ -196,7 +220,7 @@ async def serve():
         asyncio.get_running_loop().add_signal_handler(sig, stop.set)
     temp = RUNTIME / f"ready-{os.getpid()}"
     with temp.open("x") as pending:
-        pending.write(key)
+        pending.write("ready")
     temp.replace(READY)
     try:
         await stop.wait()
@@ -224,4 +248,4 @@ if __name__ == "__main__":
             raise SystemExit("Desktop packages are missing. Ask Troubleshoot about this Codespace.")
         subprocess.run(["node", "workshop/practice.mjs", "start", "7"], cwd=ROOT,
                        check=True, stdout=subprocess.DEVNULL)
-        print(origin() + "/#" + start())
+        print(invitation())

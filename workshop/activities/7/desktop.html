@@ -23,24 +23,28 @@
   full.hidden = !document.fullscreenEnabled
   full.onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
   document.onfullscreenchange = () => { full.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen' }
+  let stage = "invitation"
   const disconnected = () => {
     notice.hidden = false
-    notice.textContent = 'Desktop disconnected. Return to Codex and ask “Open my workshop desktop again”. Your files are still in your Codespace.'
+    notice.textContent = 'Desktop disconnected (' + stage + '). Return to Codex and ask “Open my workshop desktop again”. Your files are still in your Codespace.'
   }
   try {
     const invitation = location.hash.slice(1)
     if (!invitation) throw Error()
+    stage = 'desktop viewer'
     const { default: RFB } = await import('./core/rfb.js')
+    stage = "connection"
     const socket = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/screen')
     socket.onerror = disconnected
     socket.onclose = disconnected
     socket.onopen = () => {
+      stage = "opening the screen"
       socket.send(invitation)
       const desktop = new RFB(main, socket)
       desktop.scaleViewport = true
-      desktop.addEventListener('connect', () => {notice.hidden = true; desktop.focus()})
+      desktop.addEventListener('connect', () => {stage = 'session ended'; notice.hidden = true; desktop.focus()})
       desktop.addEventListener('disconnect', disconnected)
     }
-  } catch { disconnected() }
+  } catch (error) { if (stage === 'desktop viewer') console.error(error); disconnected() }
 </script>
 </html>

@@ -2,8 +2,8 @@
 
 Open or resume with exactly `/usr/bin/python3 workshop/activities/7/desktop.py open`.
 It prepares the inbox and prints one private address. In Codespaces it must
-start with https. Give ONE clickable **Open my desktop** link, including its
-entire fragment. Never share it with others. Say “Keep this chat open. There
+start with https. Give ONE clickable **Open my desktop** link, with the complete
+address. The link is single-use and expires after ten minutes. Never share it with others. Say “Keep this chat open. There
 are 100 fictional invoices. Which might get paid twice?” No terminal, setup
 choices, Connect button or VNC password. If unavailable, follow desktop
 troubleshooting. Never send a dead link, publish a port or attach Lavish.
