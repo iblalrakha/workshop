@@ -13,6 +13,8 @@ and leave with something you can reuse. No coding experience needed.
 2. Check the name at the top starts with **your GitHub username**.
    On that page choose **Code → Codespaces → Create codespace on main**.
    Wait for setup to finish. A Codespace is your own workspace in the browser.
+   If asked, check you opened your own workshop copy before choosing
+   **Trust Folder & Continue**.
 3. In the left sidebar of VS Code open **Codex** and sign in with ChatGPT.
    If you cannot see it, look under **…**. Stay in this workspace.
 4. Paste this into the **Codex chat**. You can leave the terminal alone.
@@ -47,7 +49,7 @@ passwords or private correspondence.
 
 Say **Open my workshop desktop** and click **Open my desktop** in the
 reply. Leave Codex open in the other tab. You can use the smallest
-Codespace. Keep the link private.
+Codespace. Use the private link once within ten minutes.
 
 1. Read the handover on the desktop. Pick a file to inspect.
 2. Ask Codex “Organise the invoices, check for duplicates and open the
