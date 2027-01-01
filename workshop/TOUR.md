@@ -19,6 +19,7 @@ or change a result.
 
 5. **The What-If Machine** — Eighty guests, one desk and twenty minutes of help. Experiment with the rota, then see what happens when the coach is late.
 6. **Turn your expertise into a skill** — Teach your assistant how you review work. Give it three new cases, catch an exception and improve its judgement.
+7. **Virtual desktop · Are we about to pay twice?** — Open a Linux desktop full of fictional invoices. Watch the files sort into supplier folders and check the exceptions in a spreadsheet.
 
 Start with **1** if you're unsure. Each works independently. You can also bring
 your own idea or try the original Community Events Board and Second Brain Lite builds.

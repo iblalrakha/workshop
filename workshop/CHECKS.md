@@ -1,7 +1,8 @@
 # Verifying the classroom exercises
 
-The six exercises and preview use only Node 22+ and repository files.
-No model or account is required for the deterministic checks. Run from
+Exercises 1–6 and their preview use only Node 22+ and repository files.
+The exercise 7 recovery test also needs Python 3 and openpyxl, both
+included in the workshop container. No model or account is required for the deterministic checks. Run from
 the root in a clean copy. The first command uses disposable work directories.
 
 ```sh
@@ -47,7 +48,7 @@ until the second one confirms recovery.
 
 1. Open the Codex extension. Sign in and start a local chat on the lowest
    intended model. Type `$guide`. Ask for the repository purpose and scenarios,
-   then `$guide 1` and "Next". Expect six options grouped in pairs, one
+   then `$guide 1` and "Next". Expect seven options grouped by level, one
    explanation at a time, no solutions, and no files created.
 2. Run `$workshop 1`. Check that the briefing cites email IDs. Ask
    `$briefing Remember that the fictional rehearsal is called Rowan.`
@@ -64,6 +65,10 @@ until the second one confirms recovery.
 6. Stop and reopen this Codespace. Try `$troubleshoot My preview won't open`.
    Check a new private link, then ask Guide to show the tour again. Check
    any existing longer project plan and changed working pages remain intact.
+7. Say “Open my workshop desktop”. Open the private link and check that
+   you immediately see the handover without a password prompt. Try
+   organising the invoices, reopen the supplier folders, include the update,
+   and compare the spreadsheets. Reopen exercise 7 in the same Codespace.
 
 Use the equivalent slash commands for Claude Code. Keep the presenter answer
 key outside this repository. Use only invented records. Never bypass workshop
@@ -79,6 +84,13 @@ Friday script. `teach 6` installs the learner's checklist skill. Only
 `node workshop/preview.mjs N` launches the classroom preview. It serves the
 six HTML paths and their downloads on loopback, then idles out. It never
 hosts a repository directory. Keep port 5173 private. Lavish stays on 4387.
+
+For 7, run `/usr/bin/python3 workshop/activities/7/desktop.py open` inside
+the container. Open its full private link, including the part after the hash.
+Only this link should open the desktop. A bare port address or a changed
+invitation must show the disconnected message. Refresh the original tab and
+check that the same session returns. No display should run before the first
+connection. Keep 6080 private and never paste an invitation into an issue.
 
 The optional Time MCP and CodeGraph setup can be requested explicitly with
 `bash .devcontainer/optional-extras.sh`. No exercise depends on it.
